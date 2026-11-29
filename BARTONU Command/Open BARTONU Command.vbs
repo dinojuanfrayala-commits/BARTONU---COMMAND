@@ -1,7 +1,5 @@
-Set fso = CreateObject("Scripting.FileSystemObject")
 Set sh = CreateObject("WScript.Shell")
-folder = fso.GetParentFolderName(WScript.ScriptFullName)
-page = "file:///" & Replace(folder & "\index.html", "\", "/")
+page = "https://dinojuanfrayala-commits.github.io/BARTONU---COMMAND/BARTONU%20Command/"
 
 Function TryRun(cmd)
   On Error Resume Next
