@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Committee · BARTONU Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Outfit", sans-serif;
+    }
+
+    .wrap {
+      width: min(1100px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.5rem 0 3rem;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: inherit;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.92rem;
+    }
+
+    .brand-mini img { width: 40px; }
+    .brand-mini .u { color: var(--orange); }
+
+    .links { display: flex; gap: 0.85rem; flex-wrap: wrap; align-items: center; }
+    .links a, .links button.linkish {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.9rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .links a:hover, .links button.linkish:hover { text-decoration: underline; }
+
+    .hero {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero.compact {
+      padding: 0.95rem 1.15rem;
+    }
+
+    .hero.compact h1 {
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+    }
+
+    .hero.compact .hero-logo {
+      width: 88px;
+      height: 88px;
+      padding: 8px;
+    }
+
+    .hero-logo {
+      width: 112px;
+      height: 112px;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      border-radius: 18px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 24px rgba(0, 45, 114, 0.08);
+      flex-shrink: 0;
+    }
+
+    .hero-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.25rem;
+    }
+
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+      color: var(--blue);
+      letter-spacing: -0.03em;
+    }
+
+    .meta {
+      margin-top: 0.35rem;
+      color: var(--muted);
+      line-height: 1.4;
+      font-size: 0.92rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-top: 0.7rem;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(0, 45, 114, 0.07);
+      color: var(--blue);
+    }
+
+    .chip.warn { background: rgba(245, 130, 32, 0.15); }
+
+    .pick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 0.4rem;
+      max-height: 58vh;
+      overflow: auto;
+      padding: 0.15rem 0.2rem 0.5rem 0;
+      margin-bottom: 0.75rem;
+      scrollbar-width: thin;
+    }
+
+    .pick-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 0.55rem 0.65rem;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      color: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      user-select: none;
+    }
+
+    .pick-item:hover { border-color: rgba(0, 45, 114, 0.28); }
+
+    .pick-item.selected {
+      border-color: rgba(245, 130, 32, 0.55);
+      background: rgba(245, 130, 32, 0.07);
+    }
+
+    .pick-item input {
+      width: 0.95rem;
+      height: 0.95rem;
+      accent-color: var(--orange);
+      flex-shrink: 0;
+      pointer-events: none;
+    }
+
+    .pick-item .pname {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--blue);
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .flag {
+      width: 28px;
+      height: 20px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .flag-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 45, 114, 0.08);
+    }
+
+    .flag-initials {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--blue);
+      background: rgba(245, 130, 32, 0.14);
+    }
+
+    .setup-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .setup-bar input[type="search"] {
+      flex: 1;
+      min-width: 180px;
+      padding: 0.7rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      font: inherit;
+      background: #fff;
+    }
+
+    .setup-bar input:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.12);
+    }
+
+    .setup-bar .ghost-link {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 0.35rem 0.4rem;
+    }
+
+    .setup-bar .ghost-link:hover { color: var(--blue); }
+
+    .sticky-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.35rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .count-pill {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .session-launch {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .session-launch .note {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .btn-lg {
+      padding: 0.8rem 1.2rem;
+      font-size: 0.95rem;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.2rem 1.25rem 1.3rem;
+      margin-bottom: 1rem;
+    }
+
+    .panel h2 {
+      font-family: "Syne", sans-serif;
+      font-size: 1.05rem;
+      color: var(--blue);
+      margin-bottom: 0.3rem;
+    }
+
+    .panel .hint {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .stat .n {
+      font-family: "Syne", sans-serif;
+      font-size: 1.35rem;
+      color: var(--blue);
+      font-weight: 800;
+    }
+
+    .stat .l {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1rem;
+      align-items: center;
+    }
+
+    .toolbar input[type="search"],
+    .toolbar input[type="text"] {
+      flex: 1;
+      min-width: 160px;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      font: inherit;
+      background: #fff;
+    }
+
+    .toolbar input:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.15);
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: var(--orange-hot); }
+
+    .btn-ghost {
+      background: #fff;
+      color: var(--blue);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn-ghost:hover { border-color: var(--blue); }
+
+    .btn-danger {
+      background: transparent;
+      color: #9b1c1c;
+      border: 1.5px solid rgba(155, 28, 28, 0.25);
+    }
+
+    .roll-list {
+      display: grid;
+      gap: 0.55rem;
+    }
+
+    .delegate {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      padding: 0.75rem 0.85rem;
+    }
+
+    .delegate.is-p5 {
+      border-color: rgba(245, 130, 32, 0.45);
+      box-shadow: inset 3px 0 0 var(--orange);
+    }
+
+    .delegate .who {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .delegate .name {
+      font-weight: 600;
+      color: var(--blue);
+      font-size: 0.95rem;
+    }
+
+    .delegate .code {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+    }
+
+    .status-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      justify-content: flex-end;
+    }
+
+    .status-btns button {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--blue);
+      font: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.4rem 0.55rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .status-btns button.active-present {
+      background: rgba(0, 45, 114, 0.1);
+      border-color: var(--blue);
+    }
+
+    .status-btns button.active-pv {
+      background: rgba(245, 130, 32, 0.16);
+      border-color: var(--orange);
+      color: #9a4d00;
+    }
+
+    .status-btns button.active-absent {
+      background: rgba(155, 28, 28, 0.08);
+      border-color: rgba(155, 28, 28, 0.35);
+      color: #9b1c1c;
+    }
+
+    .remove {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.75rem;
+      margin-left: 0.2rem;
+    }
+
+    .remove:hover { color: #9b1c1c; }
+
+    .modules {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.25rem;
+    }
+
+    .module {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.95rem 1rem;
+    }
+
+    .module h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 0.92rem;
+      color: var(--blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .module p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 3rem 1rem;
+    }
+
+    .empty a { color: var(--orange); font-weight: 600; }
+
+    .library {
+      margin-bottom: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .library button {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 999px;
+      padding: 0.4rem 0.75rem;
+      font: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+    }
+
+    .library button.active {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 2px rgba(245, 130, 32, 0.18);
+    }
+
+    @media (max-width: 720px) {
+      .delegate {
+        grid-template-columns: 1fr;
+      }
+      .status-btns { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top anim">
+      <a class="brand-mini" href="index.html">
+        <img src="assets/clara-barton-logo.png" alt="" />
+        Barton<span class="u">U</span> Command
+      </a>
+      <nav class="links anim anim-d1">
+        <a href="create-committee.html">New committee</a>
+        <a href="index.html">Home</a>
+      </nav>
+    </header>
+
+    <div id="app"></div>
+  </div>
+
+  <script src="js/un-members.js"></script>
+  <script src="js/flags.js"></script>
+  <script src="js/rollcall.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/committees.js"></script>
+  <script>
+    const {
+      getActive,
+      loadLibrary,
+      setActive,
+      updateActive,
+      getCommitteeById,
+      isP5,
+      isFictional,
+      saveCommittee,
+    } = BartonuCommittees;
+
+    const {
+      STATUS,
+      setStatus,
+      addDelegate,
+      removeDelegate,
+      clearStatuses,
+      summarize,
+      normalizeRollCall,
+      catalog,
+      confirmParticipants,
+      confirmFictionalRoster,
+      makeCustomDelegate,
+      reopenSetup,
+      suggestedCodesFor,
+      sortRoster,
+    } = BartonuRollCall;
+
+    const F = BartonuFlags;
+
+    const params = new URLSearchParams(location.search);
+    let committee = null;
+    const id = params.get("id");
+    if (id) committee = getCommitteeById(id);
+    if (!committee) committee = getActive();
+    if (committee) {
+      committee.rollCall = normalizeRollCall(committee.rollCall);
+      if (window.BartonuSession) BartonuSession.normalizeSession(committee);
+      committee = saveCommittee(committee);
+    }
+
+    const app = document.getElementById("app");
+    let filter = "";
+    let draftSelected = new Set();
+    let draftCustom = [];
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function categoryLabel(c) {
+      if (c.category === "ga") return "General Assembly";
+      if (c.category === "special") return "Special mechanics";
+      return "Specialized / regional";
+    }
+
+    function syncDraftFromCommittee() {
+      const roll = normalizeRollCall(committee.rollCall);
+      if (isFictional(committee)) {
+        draftCustom = roll.roster.map((d) => ({ ...d }));
+        draftSelected = new Set(draftCustom.map((d) => d.code));
+        return;
+      }
+      if (roll.selectedCodes.length) {
+        draftSelected = new Set(roll.selectedCodes);
+      } else {
+        const suggested = suggestedCodesFor(committee);
+        draftSelected = new Set(suggested);
+      }
+    }
+
+    function persist(mutator) {
+      committee = updateActive((draft) => {
+        mutator(draft);
+        return draft;
+      }) || committee;
+      if (committee?.id && params.get("id") !== committee.id) {
+        history.replaceState(null, "", "committee.html?id=" + encodeURIComponent(committee.id));
+      }
+      render();
+    }
+
+    function switchCommittee(nextId) {
+      const found = getCommitteeById(nextId);
+      if (!found) return;
+      found.rollCall = normalizeRollCall(found.rollCall);
+      committee = saveCommittee(found);
+      history.replaceState(null, "", "committee.html?id=" + encodeURIComponent(found.id));
+      filter = "";
+      syncDraftFromCommittee();
+      render();
+    }
+
+    function renderHero(options = {}) {
+      const { compact = false, chips = "" } = options;
+      return `
+        <section class="hero ${compact ? "compact" : ""} anim-scale">
+          <div class="hero-row">
+            <div>
+              <div class="eyebrow">${escapeHtml(committee.code)}</div>
+              <h1>${escapeHtml(committee.displayName)}</h1>
+              ${
+                compact
+                  ? ""
+                  : `<p class="meta">${escapeHtml(committee.fullName)}${
+                      committee.topic ? " · " + escapeHtml(committee.topic) : ""
+                    }</p>`
+              }
+              ${chips ? `<div class="chips">${chips}</div>` : ""}
+            </div>
+            <img class="hero-logo logo-mark" src="${escapeHtml(committee.logo || "assets/committees/un.svg")}" alt="" />
+          </div>
+        </section>`;
+    }
+
+    function renderLibrary() {
+      const library = loadLibrary();
+      if (library.length <= 1) return "";
+      return `<div class="library anim">
+        ${library
+          .map(
+            (c) =>
+              `<button type="button" class="${c.id === committee.id ? "active" : ""}" data-switch="${escapeHtml(
+                c.id
+              )}">${escapeHtml(c.displayName)}</button>`
+          )
+          .join("")}
+      </div>`;
+    }
+
+    function filteredCatalog() {
+      const q = filter.trim().toLowerCase();
+      return catalog().filter((d) => {
+        if (!q) return true;
+        return d.name.toLowerCase().includes(q) || d.code.toLowerCase().includes(q);
+      });
+    }
+
+    function pickItemHtml(d) {
+      const selected = draftSelected.has(d.code);
+      return `
+        <button type="button" class="pick-item ${selected ? "selected" : ""}" data-toggle="${escapeHtml(d.code)}" aria-pressed="${selected}">
+          <input type="checkbox" tabindex="-1" ${selected ? "checked" : ""} aria-hidden="true" />
+          ${F.flagImg(d.code, { className: "flag", width: 40, alt: "", label: d.name })}
+          <span class="pname">${escapeHtml(d.name)}</span>
+        </button>`;
+    }
+
+    function refreshCustomList() {
+      const list = document.getElementById("custom-list");
+      if (!list) return;
+      list.innerHTML = draftCustom.length
+        ? draftCustom
+            .map(
+              (d) => `
+            <div class="delegate" data-custom="${escapeHtml(d.code)}">
+              <div class="who">
+                ${F.flagImg(d.code, { className: "flag", width: 40, alt: "", label: d.name })}
+                <div>
+                  <div class="name">${escapeHtml(d.name)}</div>
+                  <div class="code">${escapeHtml(d.code)}</div>
+                </div>
+              </div>
+              <div class="status-btns">
+                <button type="button" class="active-absent" data-remove-custom="${escapeHtml(d.code)}">Remove</button>
+              </div>
+            </div>`
+            )
+            .join("")
+        : `<p class="hint">No delegations yet — add fictional names above.</p>`;
+      const count = document.getElementById("selected-count");
+      const confirm = document.getElementById("btn-confirm");
+      if (count) count.textContent = draftCustom.length + " on roster";
+      if (confirm) confirm.disabled = draftCustom.length === 0;
+    }
+
+    function renderCustomSetup() {
+      app.innerHTML = `
+        ${renderLibrary()}
+        ${renderHero({ compact: true })}
+
+        <section class="panel anim-scale anim-d1">
+          <h2>Fictional delegations</h2>
+          <p class="hint">Invent every seat at the table — countries, characters, NGOs, whatever fits the crisis.</p>
+
+          <div class="setup-bar" style="align-items:stretch">
+            <input type="text" id="custom-name" placeholder="Delegation name…" autocomplete="off" maxlength="80" />
+            <input type="text" id="custom-code" placeholder="Code (optional)" autocomplete="off" maxlength="8" style="flex:0 0 8rem;min-width:7rem;border-radius:999px;border:1px solid var(--line);padding:0.7rem 0.9rem;font:inherit" />
+            <button type="button" class="btn btn-primary" id="btn-add-custom">Add</button>
+          </div>
+
+          <div class="roll-list" id="custom-list"></div>
+
+          <div class="sticky-actions">
+            <span class="count-pill" id="selected-count">${draftCustom.length} on roster</span>
+            <button type="button" class="btn btn-primary" id="btn-confirm" ${
+              draftCustom.length ? "" : "disabled"
+            }>Continue to roll call</button>
+          </div>
+        </section>
+      `;
+
+      refreshCustomList();
+      bindLibrary();
+      bindCustomSetup();
+    }
+
+    function bindCustomSetup() {
+      const addOne = () => {
+        const nameEl = document.getElementById("custom-name");
+        const codeEl = document.getElementById("custom-code");
+        const del = makeCustomDelegate(nameEl?.value, codeEl?.value, draftCustom);
+        if (!del) {
+          nameEl?.focus();
+          return;
+        }
+        draftCustom.push(del);
+        draftCustom = sortRoster(draftCustom);
+        if (nameEl) nameEl.value = "";
+        if (codeEl) codeEl.value = "";
+        refreshCustomList();
+        nameEl?.focus();
+      };
+
+      document.getElementById("btn-add-custom")?.addEventListener("click", addOne);
+      document.getElementById("custom-name")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addOne();
+        }
+      });
+      document.getElementById("custom-code")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          addOne();
+        }
+      });
+
+      document.getElementById("custom-list")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-remove-custom]");
+        if (!btn) return;
+        const code = btn.getAttribute("data-remove-custom");
+        draftCustom = draftCustom.filter((d) => d.code !== code);
+        refreshCustomList();
+      });
+
+      document.getElementById("btn-confirm")?.addEventListener("click", () => {
+        if (!draftCustom.length) return;
+        persist((draft) => confirmFictionalRoster(draft, draftCustom));
+        render();
+      });
+    }
+
+    function refreshPickGrid() {
+      const grid = document.getElementById("pick-grid");
+      if (!grid) return;
+      const rows = filteredCatalog();
+      grid.innerHTML = rows.length
+        ? rows.map(pickItemHtml).join("")
+        : `<p class="hint" style="margin:0.5rem 0">No countries match.</p>`;
+    }
+
+    function refreshSetupChrome() {
+      const count = document.getElementById("selected-count");
+      const confirm = document.getElementById("btn-confirm");
+      if (count) count.textContent = draftSelected.size + " selected";
+      if (confirm) confirm.disabled = draftSelected.size === 0;
+    }
+
+    function toggleCode(code) {
+      if (draftSelected.has(code)) draftSelected.delete(code);
+      else draftSelected.add(code);
+
+      const btn = app.querySelector(`[data-toggle="${CSS.escape(code)}"]`);
+      if (btn) {
+        const on = draftSelected.has(code);
+        btn.classList.toggle("selected", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+        const box = btn.querySelector("input");
+        if (box) box.checked = on;
+      }
+      refreshSetupChrome();
+    }
+
+    function renderSetup() {
+      app.innerHTML = `
+        ${renderLibrary()}
+        ${renderHero({ compact: true })}
+
+        <section class="panel anim-scale anim-d1">
+          <h2>Participating countries</h2>
+          <p class="hint">Tap countries to include them, then continue to roll call.</p>
+
+          <div class="setup-bar">
+            <input type="search" id="pick-filter" placeholder="Search…" value="${escapeHtml(filter)}" autocomplete="off" />
+            <button type="button" class="ghost-link" id="btn-all">All members</button>
+            <button type="button" class="ghost-link" id="btn-none">Clear</button>
+            ${
+              suggestedCodesFor(committee).length
+                ? '<button type="button" class="ghost-link" id="btn-suggest">UNSC 15</button>'
+                : ""
+            }
+          </div>
+
+          <div class="pick-grid" id="pick-grid"></div>
+
+          <div class="sticky-actions">
+            <span class="count-pill" id="selected-count">${draftSelected.size} selected</span>
+            <button type="button" class="btn btn-primary" id="btn-confirm" ${
+              draftSelected.size ? "" : "disabled"
+            }>Continue to roll call</button>
+          </div>
+        </section>
+      `;
+
+      refreshPickGrid();
+      bindLibrary();
+      bindSetup();
+    }
+
+    function renderRollCall() {
+      const roll = normalizeRollCall(committee.rollCall);
+      const stats = summarize(committee);
+      const q = filter.trim().toLowerCase();
+      const rows = sortRoster(roll.roster).filter((d) => {
+        if (!q) return true;
+        return d.name.toLowerCase().includes(q) || d.code.toLowerCase().includes(q);
+      });
+
+      app.innerHTML = `
+        ${renderLibrary()}
+        ${renderHero({
+          chips: `<span class="chip">${stats.total} delegates</span>`,
+        })}
+
+        <section class="panel anim-scale anim-d1" id="roll-call">
+          <h2>Roll call</h2>
+
+          <div class="stats">
+            <div class="stat"><div class="n">${stats.present}</div><div class="l">Present</div></div>
+            <div class="stat"><div class="n">${stats.presentVoting}</div><div class="l">Present &amp; Voting</div></div>
+            <div class="stat"><div class="n">${stats.absent}</div><div class="l">Absent</div></div>
+            <div class="stat"><div class="n">${stats.votingBody}</div><div class="l">Voting body</div></div>
+            <div class="stat"><div class="n">${stats.simpleMajority}</div><div class="l">Simple majority</div></div>
+            <div class="stat"><div class="n">${stats.twoThirds}</div><div class="l">Two-thirds</div></div>
+          </div>
+
+          <div class="toolbar">
+            <input type="search" id="roll-filter" placeholder="Search…" value="${escapeHtml(filter)}" autocomplete="off" />
+            <button type="button" class="btn btn-ghost" id="btn-edit-participants">Edit list</button>
+            <button type="button" class="btn btn-danger" id="btn-clear">Clear marks</button>
+          </div>
+
+          <div class="roll-list" id="roll-list">
+            ${
+              rows.length
+                ? rows
+                    .map((d) => {
+                      const status = roll.status[d.code] || STATUS.UNCALLED;
+                      const p5 = isP5(committee, d.code) || d.p5;
+                      return `
+                        <div class="delegate ${p5 ? "is-p5" : ""}" data-code="${escapeHtml(d.code)}">
+                          <div class="who">
+                            ${F.flagImg(d.code, { className: "flag", width: 40, alt: "", label: d.name })}
+                            <div class="name">${escapeHtml(d.name)}${p5 ? " · P5" : ""}</div>
+                          </div>
+                          <div class="status-btns">
+                            <button type="button" class="${status === STATUS.PRESENT ? "active-present" : ""}" data-set="${escapeHtml(
+                              d.code
+                            )}" data-status="${STATUS.PRESENT}">Present</button>
+                            <button type="button" class="${status === STATUS.PRESENT_VOTING ? "active-pv" : ""}" data-set="${escapeHtml(
+                              d.code
+                            )}" data-status="${STATUS.PRESENT_VOTING}">P &amp; V</button>
+                            <button type="button" class="${status === STATUS.ABSENT ? "active-absent" : ""}" data-set="${escapeHtml(
+                              d.code
+                            )}" data-status="${STATUS.ABSENT}">Absent</button>
+                          </div>
+                        </div>`;
+                    })
+                    .join("")
+                : `<p class="hint">No delegates match.</p>`
+            }
+          </div>
+
+          <div class="session-launch">
+            <p class="note">${
+              stats.votingBody
+                ? `${stats.votingBody} in voting body — ready when you are.`
+                : "Mark attendance, then start the live session."
+            }</p>
+            <a class="btn btn-primary btn-lg" id="btn-start-session" href="session.html?id=${encodeURIComponent(
+              committee.id
+            )}">${committee.session?.started ? "Resume session" : "Start session"}</a>
+          </div>
+        </section>
+      `;
+
+      bindLibrary();
+      bindRollCall();
+      document.getElementById("btn-start-session")?.addEventListener("click", (e) => {
+        // Ensure session flag is set before navigating
+        e.preventDefault();
+        if (window.BartonuSession) {
+          persist((draft) => {
+            BartonuSession.normalizeSession(draft);
+            BartonuSession.startSession(draft);
+          });
+        }
+        location.href = "session.html?id=" + encodeURIComponent(committee.id);
+      });
+    }
+
+    function render() {
+      if (!committee) {
+        const library = loadLibrary();
+        app.innerHTML = `
+          <div class="empty anim-scale">
+            <p>No saved committee yet.</p>
+            <p style="margin-top:0.75rem"><a href="create-committee.html">Create a committee</a></p>
+            ${
+              library.length
+                ? `<div class="library" style="justify-content:center;margin-top:1.25rem">${library
+                    .map(
+                      (c) =>
+                        `<button type="button" data-switch="${escapeHtml(c.id)}">${escapeHtml(
+                          c.displayName
+                        )}</button>`
+                    )
+                    .join("")}</div>`
+                : ""
+            }
+          </div>`;
+        bindLibrary();
+        return;
+      }
+
+      const roll = normalizeRollCall(committee.rollCall);
+      if (!roll.setupComplete) {
+        if (isFictional(committee)) {
+          if (!draftCustom.length) syncDraftFromCommittee();
+          renderCustomSetup();
+        } else {
+          if (!draftSelected.size) syncDraftFromCommittee();
+          renderSetup();
+        }
+      } else {
+        renderRollCall();
+      }
+    }
+
+    function bindLibrary() {
+      app.querySelectorAll("[data-switch]").forEach((btn) => {
+        btn.addEventListener("click", () => switchCommittee(btn.getAttribute("data-switch")));
+      });
+    }
+
+    function bindSetup() {
+      const filterEl = document.getElementById("pick-filter");
+      filterEl?.addEventListener("input", () => {
+        filter = filterEl.value;
+        refreshPickGrid();
+      });
+
+      document.getElementById("pick-grid")?.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-toggle]");
+        if (!btn) return;
+        toggleCode(btn.getAttribute("data-toggle"));
+      });
+
+      document.getElementById("btn-all")?.addEventListener("click", () => {
+        catalog()
+          .filter((d) => !d.observer)
+          .forEach((d) => draftSelected.add(d.code));
+        refreshPickGrid();
+        refreshSetupChrome();
+      });
+
+      document.getElementById("btn-none")?.addEventListener("click", () => {
+        draftSelected = new Set();
+        refreshPickGrid();
+        refreshSetupChrome();
+      });
+
+      document.getElementById("btn-suggest")?.addEventListener("click", () => {
+        draftSelected = new Set(suggestedCodesFor(committee));
+        refreshPickGrid();
+        refreshSetupChrome();
+      });
+
+      document.getElementById("btn-confirm")?.addEventListener("click", () => {
+        if (!draftSelected.size) return;
+        persist((draft) => confirmParticipants(draft, [...draftSelected]));
+        render();
+      });
+    }
+
+    function bindRollCall() {
+      const filterEl = document.getElementById("roll-filter");
+      filterEl?.addEventListener("input", () => {
+        filter = filterEl.value;
+        // Rebuild list only: keep it simple with targeted re-render of roll call body
+        const roll = normalizeRollCall(committee.rollCall);
+        const q = filter.trim().toLowerCase();
+        const rows = sortRoster(roll.roster).filter((d) => {
+          if (!q) return true;
+          return d.name.toLowerCase().includes(q) || d.code.toLowerCase().includes(q);
+        });
+        const list = document.getElementById("roll-list");
+        if (!list) return;
+        list.innerHTML = rows.length
+          ? rows
+              .map((d) => {
+                const status = roll.status[d.code] || STATUS.UNCALLED;
+                const p5 = isP5(committee, d.code) || d.p5;
+                return `
+                  <div class="delegate ${p5 ? "is-p5" : ""}" data-code="${escapeHtml(d.code)}">
+                    <div class="who">
+                      ${F.flagImg(d.code, { className: "flag", width: 40, alt: "", label: d.name })}
+                      <div class="name">${escapeHtml(d.name)}${p5 ? " · P5" : ""}</div>
+                    </div>
+                    <div class="status-btns">
+                      <button type="button" class="${status === STATUS.PRESENT ? "active-present" : ""}" data-set="${escapeHtml(
+                        d.code
+                      )}" data-status="${STATUS.PRESENT}">Present</button>
+                      <button type="button" class="${status === STATUS.PRESENT_VOTING ? "active-pv" : ""}" data-set="${escapeHtml(
+                        d.code
+                      )}" data-status="${STATUS.PRESENT_VOTING}">P &amp; V</button>
+                      <button type="button" class="${status === STATUS.ABSENT ? "active-absent" : ""}" data-set="${escapeHtml(
+                        d.code
+                      )}" data-status="${STATUS.ABSENT}">Absent</button>
+                    </div>
+                  </div>`;
+              })
+              .join("")
+          : `<p class="hint">No delegates match.</p>`;
+      });
+
+      document.getElementById("btn-clear")?.addEventListener("click", () => {
+        if (confirm("Clear all roll-call marks?")) {
+          persist((draft) => clearStatuses(draft));
+        }
+      });
+
+      document.getElementById("btn-edit-participants")?.addEventListener("click", () => {
+        const s = summarize(committee);
+        const marked = s.present + s.presentVoting + s.absent;
+        if (marked && !confirm(isFictional(committee) ? "Edit the delegation list?" : "Edit the country list?")) return;
+        filter = "";
+        persist((draft) => reopenSetup(draft));
+        syncDraftFromCommittee();
+      });
+
+      if (app._onStatusClick) app.removeEventListener("click", app._onStatusClick);
+      app._onStatusClick = function onStatusClick(e) {
+        const btn = e.target.closest("[data-set]");
+        if (!btn || !app.contains(btn)) return;
+        const code = btn.getAttribute("data-set");
+        const status = btn.getAttribute("data-status");
+        const current = normalizeRollCall(committee.rollCall).status[code];
+        const next = current === status ? STATUS.UNCALLED : status;
+
+        committee = updateActive((draft) => {
+          setStatus(draft, code, next);
+          return draft;
+        }) || committee;
+
+        const row = btn.closest(".delegate");
+        if (row) {
+          row.querySelectorAll("[data-set]").forEach((b) => {
+            b.classList.remove("active-present", "active-pv", "active-absent");
+            const s = b.getAttribute("data-status");
+            if (s === next && next === STATUS.PRESENT) b.classList.add("active-present");
+            if (s === next && next === STATUS.PRESENT_VOTING) b.classList.add("active-pv");
+            if (s === next && next === STATUS.ABSENT) b.classList.add("active-absent");
+          });
+        }
+
+        const stats = summarize(committee);
+        const values = [
+          stats.present,
+          stats.presentVoting,
+          stats.absent,
+          stats.votingBody,
+          stats.simpleMajority,
+          stats.twoThirds,
+        ];
+        app.querySelectorAll(".stats .stat .n").forEach((node, i) => {
+          if (values[i] != null) node.textContent = values[i];
+        });
+      };
+      app.addEventListener("click", app._onStatusClick);
+    }
+
+    if (committee) syncDraftFromCommittee();
+    render();
+  </script>
+</body>
+</html>

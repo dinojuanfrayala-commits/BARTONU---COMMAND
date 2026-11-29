@@ -1,0 +1,2659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Session · BARTONU Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; font-family: "Outfit", sans-serif; }
+
+    .wrap {
+      width: min(980px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.25rem 0 2.5rem;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: inherit;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    .brand-mini img { width: 38px; }
+    .brand-mini .u { color: var(--orange); }
+
+    .committee-chip {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .committee-chip img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      border-radius: 12px;
+      padding: 4px;
+      border: 1px solid var(--line);
+      flex-shrink: 0;
+    }
+
+    .committee-chip .chip-text {
+      min-width: 0;
+    }
+
+    .committee-chip .chip-code {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .committee-chip .chip-name {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--blue);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 28ch;
+    }
+
+    .links { display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center; flex-shrink: 0; }
+    .links a, .links button {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.86rem;
+      font-family: inherit;
+      line-height: 1;
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      padding: 0.5rem 0.9rem;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .links a:hover, .links button:hover {
+      border-color: rgba(245, 130, 32, 0.55);
+      background: rgba(245, 130, 32, 0.08);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(0, 45, 114, 0.08);
+    }
+    .links a:active, .links button:active {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+    .links #btn-hub {
+      border-color: rgba(0, 45, 114, 0.28);
+      background: rgba(0, 45, 114, 0.06);
+    }
+    .links #btn-fullscreen.is-active {
+      border-color: rgba(245, 130, 32, 0.55);
+      background: rgba(245, 130, 32, 0.12);
+      color: #b85a08;
+    }
+
+    .session-title {
+      text-align: center;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .session-title .committee-logo-hero {
+      width: clamp(88px, 18vw, 120px);
+      height: clamp(88px, 18vw, 120px);
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      border-radius: 22px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(0, 45, 114, 0.08);
+    }
+
+    .session-title .eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0;
+    }
+
+    .session-title h1 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--blue);
+      letter-spacing: -0.03em;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .mode-grid .mode-btn.caucus-mode {
+      min-height: 160px;
+      background: linear-gradient(135deg, rgba(245, 130, 32, 0.12), rgba(0, 45, 114, 0.06));
+      border-color: rgba(245, 130, 32, 0.45);
+    }
+
+    .mode-grid .mode-btn.voting-mode {
+      min-height: 160px;
+      background: linear-gradient(135deg, rgba(0, 45, 114, 0.1), rgba(245, 130, 32, 0.06));
+      border-color: rgba(0, 45, 114, 0.35);
+    }
+
+    @media (max-width: 700px) {
+      .mode-grid { grid-template-columns: 1fr; }
+    }
+
+    .mode-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 24px;
+      min-height: 220px;
+      padding: 1.75rem 1.4rem;
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 0.45rem;
+    }
+
+    .mode-btn:hover {
+      transform: translateY(-3px);
+      border-color: rgba(245, 130, 32, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 45, 114, 0.1);
+    }
+
+    .mode-btn .kicker {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    .mode-btn .label {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.6rem, 4vw, 2.1rem);
+      font-weight: 800;
+      color: var(--blue);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+    }
+
+    .mode-btn .hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.4;
+      max-width: 22ch;
+    }
+
+    .mode-btn.primary-mode {
+      background: linear-gradient(160deg, #002d72, #001a45);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .mode-btn.primary-mode .kicker { color: rgba(255, 183, 120, 0.95); }
+    .mode-btn.primary-mode .label { color: #fff; }
+    .mode-btn.primary-mode .hint { color: rgba(255, 255, 255, 0.72); }
+
+    .floor {
+      background: linear-gradient(135deg, rgba(0, 45, 114, 0.94), rgba(0, 26, 69, 0.96));
+      color: #fff;
+      border-radius: 20px;
+      padding: 1.2rem 1.3rem;
+      margin-bottom: 0.9rem;
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .floor-flag {
+      width: 112px;
+      height: 74px;
+      object-fit: cover;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    .floor-flag.flag-fallback {
+      display: none;
+    }
+
+    .floor-committee-logo {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      object-position: center;
+      background: rgba(255, 255, 255, 0.96);
+      border-radius: 16px;
+      padding: 8px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .floor-committee-logo--hero {
+      width: 96px;
+      height: 96px;
+      padding: 10px;
+    }
+
+    .floor .label {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      margin-bottom: 0.3rem;
+    }
+
+    .floor h2 {
+      font-family: "Syne", sans-serif;
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      min-height: 2.3em;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .floor .details {
+      margin-top: 0.35rem;
+      opacity: 0.85;
+      font-size: 0.92rem;
+      min-height: 1.35em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1rem 1.1rem 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .panel h3 {
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+      color: var(--blue);
+      margin-bottom: 0.7rem;
+    }
+
+    .timer {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.25rem 1.35rem 1.35rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timer.running { border-color: rgba(245, 130, 32, 0.55); }
+    .timer.zero { border-color: rgba(155, 28, 28, 0.35); }
+    .timer.zero .clock { color: #9b1c1c; }
+    .timer.running .clock { color: var(--orange); }
+
+    .timer .row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .timer .name {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .timer .clock {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(4.5rem, 18vw, 7.5rem);
+      line-height: 1;
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.04em;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .controls input[data-dur],
+    .duration-row input {
+      width: 96px;
+      padding: 0.55rem 0.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font: inherit;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.65rem 1.05rem;
+      border-radius: 999px;
+    }
+
+    .btn-primary { background: var(--orange); color: #fff; }
+    .btn-ghost {
+      background: #fff;
+      color: var(--blue);
+      border: 1px solid var(--line);
+    }
+    .btn-danger {
+      background: transparent;
+      color: #9b1c1c;
+      border: 1px solid rgba(155, 28, 28, 0.22);
+    }
+
+    .speak-add {
+      display: none;
+    }
+
+    .country-pick {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 0.4rem;
+      max-height: 220px;
+      overflow: auto;
+      margin-bottom: 0.75rem;
+      padding-right: 0.15rem;
+      scrollbar-width: thin;
+    }
+
+    .country-pick button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 0.5rem 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-align: left;
+      font: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .country-pick button:hover {
+      border-color: rgba(245, 130, 32, 0.5);
+      background: rgba(245, 130, 32, 0.06);
+    }
+
+    .country-pick button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+
+    .flag {
+      width: 28px;
+      height: 20px;
+      object-fit: cover;
+      border-radius: 4px;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+    }
+
+    .flag-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0, 45, 114, 0.08);
+    }
+
+    .flag-initials {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--blue);
+      background: rgba(245, 130, 32, 0.14);
+    }
+
+    .floor-flag.flag-initials,
+    .floor-inline-flag.flag-initials {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.18);
+      font-size: 1.1rem;
+    }
+
+    .speak-list { display: grid; gap: 0.4rem; }
+
+    .speak-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--blue);
+      font-size: 0.92rem;
+    }
+
+    .speak-item .who {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-width: 0;
+    }
+
+    .speak-item .who span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .speak-item .ops { display: flex; gap: 0.15rem; }
+    .speak-item .ops button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      font-weight: 700;
+      padding: 0.2rem 0.35rem;
+    }
+
+    .muted { color: var(--muted); font-size: 0.88rem; }
+
+    .single-pick {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+      gap: 0.45rem;
+    }
+
+    .single-pick button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 12px;
+      padding: 0.6rem 0.7rem;
+      text-align: left;
+      font: inherit;
+      font-weight: 600;
+      color: var(--blue);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .single-pick button.active {
+      border-color: var(--orange);
+      background: rgba(245, 130, 32, 0.08);
+    }
+
+    .single-pick button:hover { border-color: rgba(0, 45, 114, 0.3); }
+
+    .floor .name-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      min-width: 0;
+    }
+
+    .floor .name-row h2 {
+      min-width: 0;
+    }
+
+    .floor-inline-flag {
+      width: 36px;
+      height: 24px;
+      object-fit: cover;
+      border-radius: 5px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .kind-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .kind-btn {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      text-align: left;
+      font: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .kind-btn:hover { border-color: rgba(0, 45, 114, 0.3); }
+
+    .kind-btn.active {
+      border-color: var(--orange);
+      background: rgba(245, 130, 32, 0.08);
+    }
+
+    .kind-btn .k {
+      display: block;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .kind-btn .h {
+      display: block;
+      font-size: 0.86rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .duration-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .duration-row label {
+      font-weight: 600;
+      color: var(--blue);
+      font-size: 0.9rem;
+    }
+
+    .duration-row input[type="number"] {
+      width: 88px;
+      padding: 0.55rem 0.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font: inherit;
+      font-size: 1rem;
+      text-align: center;
+    }
+
+    .preset-mins {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .preset-mins button {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--blue);
+      font: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .preset-mins button:hover {
+      border-color: rgba(245, 130, 32, 0.5);
+    }
+
+    .caucus-alert {
+      display: none;
+      text-align: center;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      letter-spacing: -0.02em;
+      padding: 0.9rem 1rem;
+      border-radius: 16px;
+      margin-bottom: 0.85rem;
+      animation: alert-pop 0.45s ease;
+    }
+
+    .caucus-alert.show { display: block; }
+
+    .caucus-alert.half {
+      background: rgba(245, 130, 32, 0.14);
+      color: #b85a08;
+      border: 1.5px solid rgba(245, 130, 32, 0.45);
+    }
+
+    .caucus-alert.ten {
+      background: rgba(155, 28, 28, 0.1);
+      color: #9b1c1c;
+      border: 1.5px solid rgba(155, 28, 28, 0.35);
+    }
+
+    @keyframes alert-pop {
+      from { transform: scale(0.96); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .timer.warn-half .clock { color: var(--orange); }
+    .timer.warn-ten .clock { color: #9b1c1c; }
+
+    .placard-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .placard-card {
+      border: 1.5px solid var(--line);
+      border-radius: 18px;
+      padding: 1rem 1.1rem 1.15rem;
+      background: #fff;
+      text-align: center;
+    }
+
+    .placard-card.yes {
+      border-color: rgba(22, 101, 52, 0.35);
+      background: linear-gradient(180deg, rgba(22, 163, 74, 0.08), #fff 55%);
+    }
+
+    .placard-card.no {
+      border-color: rgba(155, 28, 28, 0.3);
+      background: linear-gradient(180deg, rgba(185, 28, 28, 0.07), #fff 55%);
+    }
+
+    .placard-card .tag {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.45rem;
+    }
+
+    .placard-card.yes .tag { color: #166534; }
+    .placard-card.no .tag { color: #9b1c1c; }
+
+    .placard-card input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.8rem, 10vw, 4rem);
+      line-height: 1;
+      color: var(--blue);
+      text-align: center;
+      padding: 0.2rem 0;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .placard-card input::-webkit-outer-spin-button,
+    .placard-card input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .placard-card input:focus {
+      outline: none;
+    }
+
+    .vote-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 1rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .vote-meta strong { color: var(--blue); }
+
+    .majority-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .majority-row button {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      color: var(--blue);
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.5rem 0.85rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .majority-row button.active {
+      border-color: var(--orange);
+      background: rgba(245, 130, 32, 0.1);
+    }
+
+    .verdict {
+      border-radius: 18px;
+      padding: 1.15rem 1.25rem;
+      text-align: center;
+      margin-bottom: 0.85rem;
+      border: 1.5px solid var(--line);
+      background: rgba(0, 45, 114, 0.04);
+    }
+
+    .verdict .status {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.6rem, 5vw, 2.2rem);
+      letter-spacing: -0.03em;
+      color: var(--blue);
+      line-height: 1.1;
+    }
+
+    .verdict .sub {
+      margin-top: 0.35rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .verdict.passed {
+      background: rgba(22, 163, 74, 0.1);
+      border-color: rgba(22, 163, 74, 0.35);
+    }
+
+    .verdict.passed .status { color: #166534; }
+
+    .verdict.failed {
+      background: rgba(185, 28, 28, 0.08);
+      border-color: rgba(185, 28, 28, 0.3);
+    }
+
+    .verdict.failed .status { color: #9b1c1c; }
+
+    .verdict.warn .sub { color: #b45309; }
+
+    .vote-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .reso-track { margin-bottom: 1.1rem; }
+
+    .reso-track-labels,
+    .reso-track-counts {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .reso-track-labels { color: var(--muted); margin-bottom: 0.4rem; }
+    .reso-track-labels .yes { color: #166534; }
+    .reso-track-labels .no { color: #9b1c1c; }
+
+    .reso-track-counts {
+      margin-top: 0.45rem;
+      font-size: 0.95rem;
+      letter-spacing: 0;
+      text-transform: none;
+      font-weight: 600;
+      color: var(--blue);
+    }
+
+    .reso-track-counts .mid {
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.86rem;
+    }
+
+    .reso-track-bar {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 2px 1fr;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(0, 45, 114, 0.06);
+      border: 1.5px solid var(--line);
+      overflow: hidden;
+    }
+
+    .reso-half {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .reso-fill {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 0%;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reso-fill.yes {
+      left: 0;
+      background: linear-gradient(90deg, #16a34a, #4ade80);
+      border-radius: 999px 0 0 999px;
+    }
+
+    .reso-fill.no {
+      right: 0;
+      background: linear-gradient(270deg, #dc2626, #f87171);
+      border-radius: 0 999px 999px 0;
+    }
+
+    .reso-center { background: rgba(0, 45, 114, 0.35); z-index: 2; }
+
+    .reso-threshold {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      width: 2px;
+      background: var(--orange);
+      opacity: 0.85;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .reso-current {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.65rem;
+      padding: 0.5rem 0 0.25rem;
+      margin-bottom: 0.85rem;
+      min-height: 11.5rem;
+      justify-content: flex-start;
+    }
+
+    .reso-current .identity {
+      min-height: 4.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      width: 100%;
+      max-width: 28rem;
+    }
+
+    .reso-current .flag,
+    .reso-current .flag-fallback {
+      width: 72px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0, 45, 114, 0.18);
+      flex-shrink: 0;
+    }
+
+    .reso-current .flag-fallback {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--blue);
+      color: #fff;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .reso-current .who {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.45rem, 4vw, 2rem);
+      color: var(--blue);
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      min-height: 2.3em;
+      max-width: 100%;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .reso-current .progress { color: var(--muted); font-size: 0.9rem; }
+
+    .reso-current .p5-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 1.55rem;
+      margin-top: 0.15rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9b1c1c;
+      background: rgba(185, 28, 28, 0.1);
+      border: 1px solid rgba(185, 28, 28, 0.25);
+      border-radius: 999px;
+      padding: 0.2rem 0.55rem;
+    }
+
+    .reso-current .p5-badge.is-hidden {
+      visibility: hidden;
+    }
+
+    .reso-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      min-height: 3.6rem;
+    }
+
+    .reso-actions.no-veto-col {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .reso-actions button {
+      appearance: none;
+      border: 1.5px solid var(--line);
+      background: #fff;
+      border-radius: 16px;
+      padding: 0.95rem 0.6rem;
+      cursor: pointer;
+      font: inherit;
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--blue);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .reso-actions button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: rgba(0, 45, 114, 0.3);
+    }
+
+    .reso-actions button.yes {
+      border-color: rgba(22, 163, 74, 0.4);
+      background: rgba(22, 163, 74, 0.08);
+      color: #166534;
+    }
+
+    .reso-actions button.no {
+      border-color: rgba(185, 28, 28, 0.35);
+      background: rgba(185, 28, 28, 0.07);
+      color: #9b1c1c;
+    }
+
+    .reso-actions button.abstain { color: var(--muted); }
+
+    .reso-actions button.veto {
+      border-color: rgba(0, 45, 114, 0.45);
+      background: linear-gradient(160deg, #002d72, #001a45);
+      color: #fff;
+    }
+
+    .reso-actions button.veto.is-hidden {
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .reso-ballots {
+      display: flex;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 0.35rem;
+      margin-top: 0.75rem;
+      min-height: 5.5rem;
+      max-height: 5.5rem;
+      overflow-y: auto;
+    }
+
+    .reso-ballots .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.28rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--blue);
+    }
+
+    .reso-ballots .chip.yes { border-color: rgba(22, 163, 74, 0.35); background: rgba(22, 163, 74, 0.08); }
+    .reso-ballots .chip.no { border-color: rgba(185, 28, 28, 0.3); background: rgba(185, 28, 28, 0.07); }
+    .reso-ballots .chip.abstain { color: var(--muted); }
+    .reso-ballots .chip.veto {
+      border-color: rgba(0, 45, 114, 0.4);
+      background: rgba(0, 45, 114, 0.1);
+      font-weight: 800;
+    }
+
+    .reso-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+
+    .reso-title-row input {
+      flex: 1 1 14rem;
+      min-width: 0;
+      padding: 0.65rem 0.85rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      font: inherit;
+      background: #fff;
+    }
+
+    .reso-title-row input:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.15);
+    }
+
+    @media (max-width: 760px) {
+      .floor { grid-template-columns: auto 1fr; }
+      .floor-committee-logo:not(.floor-committee-logo--hero) {
+        display: none;
+      }
+      .kind-row,
+      .placard-grid { grid-template-columns: 1fr; }
+      .reso-actions,
+      .reso-actions.no-veto-col { grid-template-columns: 1fr 1fr; }
+      .committee-chip .chip-name { max-width: 12ch; }
+      .brand-mini { max-width: 42px; overflow: hidden; }
+    }
+
+    .now-speaking .flag,
+    .floor-flag {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .caucus-pip {
+      position: fixed;
+      left: auto;
+      top: auto;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 80;
+      width: 168px;
+      border-radius: 14px;
+      background: linear-gradient(160deg, #002d72, #001a45);
+      color: #fff;
+      box-shadow: 0 12px 28px rgba(0, 45, 114, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.45rem 0.5rem 0.5rem;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .caucus-pip[hidden] { display: none !important; }
+
+    .caucus-pip.is-dragging {
+      box-shadow: 0 18px 36px rgba(0, 45, 114, 0.4);
+      cursor: grabbing;
+    }
+
+    .caucus-pip .pip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.35rem;
+      margin-bottom: 0.15rem;
+      cursor: grab;
+    }
+
+    .caucus-pip .pip-kicker {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: rgba(255, 183, 120, 0.95);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .caucus-pip .pip-close {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      width: 1.35rem;
+      height: 1.35rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .caucus-pip .pip-close:hover { background: rgba(255, 255, 255, 0.22); }
+
+    .caucus-pip .pip-clock {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: 1.55rem;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 0.1rem 0 0.4rem;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+    }
+
+    .caucus-pip.running .pip-clock { color: #ffd7a8; }
+    .caucus-pip.zero .pip-clock { color: #fecaca; }
+    .caucus-pip.warn-half .pip-clock { color: var(--orange); }
+    .caucus-pip.warn-ten .pip-clock { color: #fecaca; }
+
+    .caucus-pip .pip-actions {
+      display: flex;
+      gap: 0.3rem;
+    }
+
+    .caucus-pip .pip-actions button {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0.28rem 0.35rem;
+      border-radius: 8px;
+      cursor: pointer;
+      flex: 1;
+      line-height: 1.1;
+    }
+
+    .caucus-pip .pip-actions button:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .caucus-pip .pip-actions button.primary {
+      background: var(--orange);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .caucus-pip .pip-alert {
+      display: none;
+      margin-top: 0.35rem;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #ffd7a8;
+      text-align: center;
+    }
+
+    .caucus-pip .pip-alert.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top anim">
+      <a class="brand-mini" href="index.html">
+        <img src="assets/clara-barton-logo.png" alt="" />
+        Barton<span class="u">U</span> Command
+      </a>
+      <div class="committee-chip" id="committee-chip"></div>
+      <nav class="links anim anim-d1" id="nav-links"></nav>
+    </header>
+    <div id="app"></div>
+  </div>
+
+  <div id="caucus-pip" class="caucus-pip" hidden aria-live="polite"></div>
+
+  <script src="js/un-members.js"></script>
+  <script src="js/flags.js"></script>
+  <script src="js/rollcall.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/committees.js"></script>
+  <script>
+    const { getActive, getCommitteeById, updateActive, saveCommittee, setActive, isP5, hasVetoPower } = BartonuCommittees;
+    const { normalizeRollCall } = BartonuRollCall;
+    const S = BartonuSession;
+    const F = BartonuFlags;
+
+    const params = new URLSearchParams(location.search);
+    let committee = params.get("id") ? getCommitteeById(params.get("id")) : getActive();
+    if (!committee) {
+      document.getElementById("app").innerHTML = `
+        <div class="panel anim-scale">
+          <p>No committee loaded. <a href="index.html">Go home</a></p>
+        </div>`;
+      throw new Error("No committee");
+    }
+
+    S.normalizeSession(committee);
+    committee.rollCall = normalizeRollCall(committee.rollCall);
+    if (!committee.session.started) S.startSession(committee);
+    if (!committee.session.view) committee.session.view = "hub";
+    committee = saveCommittee(committee);
+    setActive(committee);
+
+    const app = document.getElementById("app");
+    const nav = document.getElementById("nav-links");
+    const chip = document.getElementById("committee-chip");
+    let tick = null;
+
+    function committeeLogoSrc() {
+      return committee.logo || "assets/committees/un.svg";
+    }
+
+    function committeeLogoImg(className) {
+      return `<img class="logo-mark ${className || ""}" src="${escapeHtml(committeeLogoSrc())}" alt="${escapeHtml(
+        committee.code || committee.displayName || "Committee"
+      )}" />`;
+    }
+
+    function paintCommitteeChip() {
+      if (!chip) return;
+      chip.innerHTML = `
+        ${committeeLogoImg("")}
+        <div class="chip-text">
+          <div class="chip-code">${escapeHtml(committee.code || "")}</div>
+          <div class="chip-name">${escapeHtml(committee.displayName || "")}</div>
+        </div>`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function persist(mutator) {
+      committee = updateActive((draft) => {
+        S.normalizeSession(draft);
+        mutator(draft);
+        return draft;
+      }) || committee;
+    }
+
+    function sessionCountries() {
+      const roll = normalizeRollCall(committee.rollCall);
+      return [...roll.roster].sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function isFullscreen() {
+      return !!(
+        document.fullscreenElement ||
+        document.webkitFullscreenElement ||
+        document.msFullscreenElement
+      );
+    }
+
+    function enterFullscreen() {
+      const el = document.documentElement;
+      if (el.requestFullscreen) return el.requestFullscreen();
+      if (el.webkitRequestFullscreen) return el.webkitRequestFullscreen();
+      if (el.msRequestFullscreen) return el.msRequestFullscreen();
+      return Promise.reject(new Error("Fullscreen not supported"));
+    }
+
+    function exitFullscreen() {
+      if (document.exitFullscreen) return document.exitFullscreen();
+      if (document.webkitExitFullscreen) return document.webkitExitFullscreen();
+      if (document.msExitFullscreen) return document.msExitFullscreen();
+      return Promise.resolve();
+    }
+
+    function paintFullscreenBtn() {
+      const btn = document.getElementById("btn-fullscreen");
+      if (!btn) return;
+      const on = isFullscreen();
+      btn.textContent = on ? "Exit full screen" : "Full screen";
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+
+    function updateNav() {
+      const view = committee.session.view || "hub";
+      nav.innerHTML = `
+        ${view !== "hub" ? '<button type="button" id="btn-hub">← Modes</button>' : ""}
+        <a href="committee.html?id=${encodeURIComponent(committee.id)}">Roll call</a>
+        <a href="index.html">Home</a>
+        <button type="button" id="btn-fullscreen" aria-pressed="false">Full screen</button>
+      `;
+      document.getElementById("btn-hub")?.addEventListener("click", () => {
+        persist((d) => S.setView(d, "hub"));
+        render();
+      });
+      document.getElementById("btn-fullscreen")?.addEventListener("click", async (e) => {
+        e.preventDefault();
+        try {
+          if (isFullscreen()) await exitFullscreen();
+          else await enterFullscreen();
+        } catch (_) {
+          // Browser blocked or unsupported — leave button as-is
+        }
+        paintFullscreenBtn();
+      });
+      paintFullscreenBtn();
+    }
+
+    document.addEventListener("fullscreenchange", paintFullscreenBtn);
+    document.addEventListener("webkitfullscreenchange", paintFullscreenBtn);
+
+    function render() {
+      updateNav();
+      paintCommitteeChip();
+      S.syncAllTimers(committee);
+      const view = committee.session.view || "hub";
+      if (view === "speakers-list") renderSpeakersList();
+      else if (view === "single-speaker") renderSingleSpeaker();
+      else if (view === "caucus") renderCaucus();
+      else if (view === "voting") renderVoting();
+      else renderHub();
+      paintCaucusPip();
+      ensureTick();
+    }
+
+    function renderHub() {
+      app.innerHTML = `
+        <div class="session-title anim">
+          ${committeeLogoImg("committee-logo-hero")}
+          <div>
+            <div class="eyebrow">${escapeHtml(committee.code)}</div>
+            <h1>${escapeHtml(committee.displayName)}</h1>
+          </div>
+        </div>
+        <div class="mode-grid">
+          <button type="button" class="mode-btn primary-mode anim-scale anim-d1" data-view="speakers-list">
+            <span class="kicker">Queue</span>
+            <span class="label">Speakers list</span>
+            <span class="hint">Tap countries to queue A–Z, then yield with the speaker timer.</span>
+          </button>
+          <button type="button" class="mode-btn anim-scale anim-d2" data-view="single-speaker">
+            <span class="kicker">Solo</span>
+            <span class="label">Single speaker</span>
+            <span class="hint">Put one delegate on the floor with a dedicated timer.</span>
+          </button>
+          <button type="button" class="mode-btn caucus-mode anim-scale anim-d3" data-view="caucus">
+            <span class="kicker">Motion</span>
+            <span class="label">Caucus</span>
+            <span class="hint">Formal or informal — set the clock. Alerts at halfway and with 10 seconds left.</span>
+          </button>
+          <button type="button" class="mode-btn voting-mode anim-scale anim-d4" data-view="voting">
+            <span class="kicker">Procedure</span>
+            <span class="label">Voting</span>
+            <span class="hint">Placards or resolution — run the vote from the floor.</span>
+          </button>
+        </div>
+      `;
+
+      app.querySelectorAll("[data-view]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          persist((d) => S.setView(d, btn.getAttribute("data-view")));
+          render();
+        });
+      });
+    }
+
+    function timerBlock(key, label) {
+      const t = committee.timers[key];
+      return `
+        <div class="timer ${t.running ? "running" : ""} ${t.remainingMs <= 0 ? "zero" : ""}" data-timer="${key}">
+          <div class="row">
+            <span class="name">${label}</span>
+            <span class="clock" data-clock="${key}">${S.formatMs(t.remainingMs)}</span>
+          </div>
+          <div class="controls">
+            <input type="text" inputmode="decimal" autocomplete="off" value="${S.formatDurationInput(t.durationMs)}" data-dur="${key}" aria-label="Duration in minutes" />
+            <span class="muted">min</span>
+            <button type="button" class="btn btn-ghost" data-setdur="${key}">Set</button>
+            <button type="button" class="btn btn-primary" data-start="${key}">${t.running ? "Running…" : "Start"}</button>
+            <button type="button" class="btn btn-ghost" data-pause="${key}">Pause</button>
+            <button type="button" class="btn btn-ghost" data-reset="${key}">Reset</button>
+          </div>
+        </div>`;
+    }
+
+    function renderCaucus() {
+      const kind = committee.caucus?.kind === "informal" ? "informal" : "formal";
+      const title = S.caucusLabel(kind);
+      const durDisplay = S.formatDurationInput(committee.timers.caucus?.durationMs || 600000);
+      app.innerHTML = `
+        ${floorBannerHtml(
+          "Caucus",
+          title,
+          kind === "formal"
+            ? "Moderated — chair recognizes speakers"
+            : "Unmoderated — free discussion",
+          false
+        )}
+        <div class="caucus-alert" id="caucus-alert" role="status" aria-live="assertive"></div>
+        <div class="panel anim-scale anim-d1">
+          <h3>Type</h3>
+          <div class="kind-row">
+            <button type="button" class="kind-btn ${kind === "formal" ? "active" : ""}" data-kind="formal">
+              <span class="k">Formal</span>
+              <span class="h">Moderated caucus — speaking time under the chair.</span>
+            </button>
+            <button type="button" class="kind-btn ${kind === "informal" ? "active" : ""}" data-kind="informal">
+              <span class="k">Informal</span>
+              <span class="h">Unmoderated caucus — open floor discussion.</span>
+            </button>
+          </div>
+          <h3>Duration</h3>
+          <div class="duration-row">
+            <label for="caucus-mins">Minutes</label>
+            <input type="text" inputmode="decimal" id="caucus-mins" autocomplete="off" value="${escapeHtml(durDisplay)}" />
+            <button type="button" class="btn btn-ghost" id="btn-set-caucus">Set</button>
+            <div class="preset-mins">
+              <button type="button" data-mins="5">5</button>
+              <button type="button" data-mins="10">10</button>
+              <button type="button" data-mins="15">15</button>
+              <button type="button" data-mins="20">20</button>
+            </div>
+          </div>
+          <p class="muted" style="margin-bottom:0.75rem">Use minutes (e.g. <strong>10</strong>) or min.sec (e.g. <strong>1.30</strong> = 1:30). Alerts at halfway and with 10 seconds left.</p>
+          ${timerBlock("caucus", title)}
+          <div class="vote-actions" style="margin-top:0.85rem">
+            <button type="button" class="btn ${committee.caucus?.pip ? "btn-primary" : "btn-ghost"}" id="btn-caucus-pip">
+              ${committee.caucus?.pip ? "Floating timer on" : "Float timer"}
+            </button>
+          </div>
+          <p class="muted" style="margin:0.55rem 0 0">Floats a tiny movable clock outside caucus. Leaving while it’s running also pops it up automatically.</p>
+        </div>
+      `;
+      bindTimers();
+      bindCaucus();
+      paintCaucusWarnClasses();
+    }
+
+    function bindCaucus() {
+      app.querySelectorAll("[data-kind]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const next = btn.getAttribute("data-kind");
+          persist((d) => S.setCaucusKind(d, next));
+          // Update UI in place
+          app.querySelectorAll("[data-kind]").forEach((b) => {
+            b.classList.toggle("active", b.getAttribute("data-kind") === next);
+          });
+          paintFloor(
+            "Caucus",
+            S.caucusLabel(next),
+            next === "formal"
+              ? "Moderated — chair recognizes speakers"
+              : "Unmoderated — free discussion",
+            false
+          );
+          const clockName = app.querySelector('[data-timer="caucus"] .name');
+          if (clockName) clockName.textContent = S.caucusLabel(next);
+        });
+      });
+
+      const applyDuration = (raw) => {
+        const sec = S.parseDurationToSeconds(raw);
+        persist((d) => S.setTimerDuration(d, "caucus", sec));
+        const display = S.formatDurationInput(sec * 1000);
+        const input = document.getElementById("caucus-mins");
+        if (input) input.value = display;
+        const durInput = app.querySelector('[data-dur="caucus"]');
+        if (durInput) durInput.value = display;
+        paintClocks();
+        paintTimerStates();
+        paintCaucusWarnClasses();
+        hideCaucusAlert();
+      };
+
+      document.getElementById("btn-set-caucus")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        applyDuration(document.getElementById("caucus-mins")?.value);
+      });
+
+      document.getElementById("caucus-mins")?.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          applyDuration(e.target.value);
+        }
+      });
+
+      app.querySelectorAll("[data-mins]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          applyDuration(btn.getAttribute("data-mins"));
+        });
+      });
+
+      document.getElementById("btn-caucus-pip")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        const next = !committee.caucus?.pip;
+        persist((d) => S.setCaucusPip(d, next));
+        const btn = document.getElementById("btn-caucus-pip");
+        if (btn) {
+          btn.textContent = next ? "Floating timer on" : "Float timer";
+          btn.classList.toggle("btn-primary", next);
+          btn.classList.toggle("btn-ghost", !next);
+        }
+        paintCaucusPip();
+      });
+    }
+
+    const PIP_POS_KEY = "bartonu.caucusPipPos";
+    let pipDrag = null;
+
+    function loadPipPos() {
+      try {
+        const raw = sessionStorage.getItem(PIP_POS_KEY);
+        const pos = raw ? JSON.parse(raw) : null;
+        if (pos && Number.isFinite(pos.left) && Number.isFinite(pos.top)) return pos;
+      } catch (_) {}
+      return null;
+    }
+
+    function savePipPos(left, top) {
+      try {
+        sessionStorage.setItem(PIP_POS_KEY, JSON.stringify({ left, top }));
+      } catch (_) {}
+    }
+
+    function clampPipPos(el, left, top) {
+      const pad = 8;
+      const maxL = Math.max(pad, window.innerWidth - el.offsetWidth - pad);
+      const maxT = Math.max(pad, window.innerHeight - el.offsetHeight - pad);
+      return {
+        left: Math.min(maxL, Math.max(pad, left)),
+        top: Math.min(maxT, Math.max(pad, top)),
+      };
+    }
+
+    function applyPipPos(el, left, top) {
+      const pos = clampPipPos(el, left, top);
+      el.style.left = pos.left + "px";
+      el.style.top = pos.top + "px";
+      el.style.right = "auto";
+      el.style.bottom = "auto";
+      savePipPos(pos.left, pos.top);
+      return pos;
+    }
+
+    function placePipDefault(el) {
+      const saved = loadPipPos();
+      if (saved) {
+        applyPipPos(el, saved.left, saved.top);
+        return;
+      }
+      const left = window.innerWidth - el.offsetWidth - 16;
+      const top = window.innerHeight - el.offsetHeight - 16;
+      applyPipPos(el, left, top);
+    }
+
+    function bindPipDrag(el) {
+      if (el.dataset.dragBound === "1") return;
+      el.dataset.dragBound = "1";
+
+      const onMove = (clientX, clientY) => {
+        if (!pipDrag) return;
+        applyPipPos(el, clientX - pipDrag.ox, clientY - pipDrag.oy);
+      };
+
+      const endDrag = () => {
+        if (!pipDrag) return;
+        el.classList.remove("is-dragging");
+        pipDrag = null;
+      };
+
+      el.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button")) return;
+        if (!e.target.closest(".pip-top") && !e.target.closest(".pip-clock")) return;
+        e.preventDefault();
+        const rect = el.getBoundingClientRect();
+        pipDrag = { ox: e.clientX - rect.left, oy: e.clientY - rect.top };
+        el.classList.add("is-dragging");
+        el.setPointerCapture?.(e.pointerId);
+      });
+
+      el.addEventListener("pointermove", (e) => {
+        if (!pipDrag) return;
+        onMove(e.clientX, e.clientY);
+      });
+
+      el.addEventListener("pointerup", endDrag);
+      el.addEventListener("pointercancel", endDrag);
+      window.addEventListener("resize", () => {
+        if (el.hidden) return;
+        const left = parseFloat(el.style.left);
+        const top = parseFloat(el.style.top);
+        if (Number.isFinite(left) && Number.isFinite(top)) applyPipPos(el, left, top);
+      });
+    }
+
+    function paintCaucusPip() {
+      const el = document.getElementById("caucus-pip");
+      if (!el) return;
+      const view = committee.session.view || "hub";
+      const t = committee.timers.caucus;
+      const show = !!(committee.caucus?.pip && view !== "caucus" && t);
+      const wasShown = !el.hidden && el.dataset.ready === "1";
+      el.hidden = !show;
+      if (!show) {
+        el.dataset.ready = "";
+        el.innerHTML = "";
+        return;
+      }
+
+      const kind = committee.caucus?.kind === "informal" ? "informal" : "formal";
+      const title = kind === "informal" ? "Informal" : "Formal";
+
+      if (wasShown) {
+        const titleEl = el.querySelector(".pip-kicker");
+        if (titleEl) titleEl.textContent = title;
+        syncCaucusPipClock();
+        return;
+      }
+
+      const alerts = committee.caucus?.alerts || {};
+      const alertText =
+        alerts.ten || t.remainingMs <= 10000
+          ? "10s left"
+          : alerts.half
+            ? "Halfway"
+            : "";
+
+      el.className =
+        "caucus-pip" +
+        (t.running ? " running" : "") +
+        (t.remainingMs <= 0 ? " zero" : "") +
+        (alerts.half && t.remainingMs > 10000 ? " warn-half" : "") +
+        (alerts.ten || t.remainingMs <= 10000 ? " warn-ten" : "");
+
+      el.innerHTML = `
+        <div class="pip-top" title="Drag to move">
+          <div class="pip-kicker">${escapeHtml(title)}</div>
+          <button type="button" class="pip-close" id="pip-close" aria-label="Hide floating timer">×</button>
+        </div>
+        <div class="pip-clock" id="pip-clock">${S.formatMs(t.remainingMs)}</div>
+        <div class="pip-actions">
+          <button type="button" class="primary" id="pip-toggle">${t.running ? "Pause" : "Play"}</button>
+          <button type="button" id="pip-open">Open</button>
+        </div>
+        <div class="pip-alert ${alertText ? "show" : ""}" id="pip-alert">${escapeHtml(alertText)}</div>
+      `;
+      el.dataset.ready = "1";
+      placePipDefault(el);
+      bindPipDrag(el);
+
+      document.getElementById("pip-close")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        persist((d) => S.setCaucusPip(d, false));
+        paintCaucusPip();
+      });
+      document.getElementById("pip-toggle")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        persist((d) => {
+          if (d.timers.caucus.running) S.pauseTimer(d, "caucus");
+          else S.startTimer(d, "caucus");
+        });
+        paintClocks();
+        paintTimerStates();
+        paintCaucusPip();
+        ensureTick();
+      });
+      document.getElementById("pip-open")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        persist((d) => S.setView(d, "caucus"));
+        render();
+      });
+    }
+
+    function syncCaucusPipClock() {
+      const el = document.getElementById("caucus-pip");
+      if (!el || el.hidden) return;
+      const t = committee.timers.caucus;
+      if (!t) return;
+      const clock = document.getElementById("pip-clock");
+      if (clock) clock.textContent = S.formatMs(t.remainingMs);
+      const alerts = committee.caucus?.alerts || {};
+      el.classList.toggle("running", !!t.running);
+      el.classList.toggle("zero", t.remainingMs <= 0);
+      el.classList.toggle("warn-half", !!alerts.half && t.remainingMs > 10000);
+      el.classList.toggle("warn-ten", !!alerts.ten || t.remainingMs <= 10000);
+      const alert = document.getElementById("pip-alert");
+      if (alert) {
+        const alertText =
+          alerts.ten || t.remainingMs <= 10000
+            ? "10s left"
+            : alerts.half
+              ? "Halfway"
+              : "";
+        alert.textContent = alertText;
+        alert.classList.toggle("show", !!alertText);
+      }
+      const toggle = document.getElementById("pip-toggle");
+      if (toggle) toggle.textContent = t.running ? "Pause" : "Play";
+    }
+
+    function renderVoting() {
+      const kind = committee.vote?.kind === "resolution" ? "resolution" : "placards";
+      const title = S.voteLabel(kind);
+      let details =
+        kind === "resolution"
+          ? "Draft resolution / amendment on the floor"
+          : "Show of placards — yes / no";
+      let motion = title;
+      let speakingCode = false;
+      if (kind === "resolution") {
+        const res = committee.vote.resolution || {};
+        if (res.status === "running" || res.status === "done") {
+          motion = committee.floor.motion || title;
+          details = committee.floor.details || details;
+        }
+        if (res.status === "running" && res.order[res.index]) {
+          speakingCode = res.order[res.index];
+        }
+      }
+      const bodyBlock = kind === "placards" ? placardsPanelHtml() : resolutionPanelHtml();
+
+      app.innerHTML = `
+        ${floorBannerHtml("Voting procedure", motion, details, speakingCode)}
+        <div class="panel anim-scale anim-d1">
+          <h3>How will the committee vote?</h3>
+          <div class="kind-row">
+            <button type="button" class="kind-btn ${kind === "placards" ? "active" : ""}" data-vote-kind="placards">
+              <span class="k">By placards</span>
+              <span class="h">Motions — simple majority from the placard count.</span>
+            </button>
+            <button type="button" class="kind-btn ${kind === "resolution" ? "active" : ""}" data-vote-kind="resolution">
+              <span class="k">Resolution voting</span>
+              <span class="h">Resolutions — qualified majority${hasVetoPower(committee) ? " · P5 veto" : " (two-thirds)"}.</span>
+            </button>
+          </div>
+        </div>
+        ${bodyBlock}
+      `;
+      bindVoting();
+      if (kind === "placards") {
+        bindPlacards();
+        paintPlacardVerdict();
+      } else {
+        bindResolution();
+      }
+    }
+
+    function placardsPanelHtml() {
+      const p = committee.vote.placards || { yes: 0, no: 0 };
+      const result = S.evaluatePlacards(committee);
+      const bodyNote =
+        result.bodySource === "roll"
+          ? `Voting body <strong>${result.votingBody}</strong> from roll call`
+          : `No roll-call body yet — threshold uses votes cast`;
+
+      return `
+        <div class="panel anim-scale anim-d2" id="placards-panel">
+          <h3>Motion · placard count</h3>
+          <div class="vote-meta">
+            <span>${bodyNote}</span>
+            <span>Need <strong>${result.needed || "—"}</strong> in favor · ${escapeHtml(result.ruleLabel)}</span>
+          </div>
+          <p class="muted" style="margin-top:-0.35rem;margin-bottom:0.85rem">Motions need a simple majority.</p>
+          <div class="placard-grid">
+            <label class="placard-card yes">
+              <span class="tag">In favor</span>
+              <input type="number" inputmode="numeric" min="0" max="9999" id="placard-yes" value="${p.yes}" aria-label="Votes in favor" />
+            </label>
+            <label class="placard-card no">
+              <span class="tag">Against</span>
+              <input type="number" inputmode="numeric" min="0" max="9999" id="placard-no" value="${p.no}" aria-label="Votes against" />
+            </label>
+          </div>
+          <div class="verdict" id="placard-verdict" aria-live="polite">
+            <div class="status">Enter the count</div>
+            <div class="sub">Type the placard totals above</div>
+          </div>
+          <div class="vote-actions">
+            <button type="button" class="btn btn-ghost" id="btn-reset-placards">Reset counts</button>
+          </div>
+        </div>`;
+    }
+
+    function paintPlacardVerdict() {
+      const el = document.getElementById("placard-verdict");
+      if (!el) return;
+      const r = S.evaluatePlacards(committee);
+      el.className = "verdict";
+      if (r.over) {
+        el.classList.add("failed", "warn");
+        el.querySelector(".status").textContent = "Annulled";
+        el.querySelector(".sub").textContent =
+          `Voting procedure annulled due to an impossible number of delegates (${r.cast} counted · ${r.votingBody} on the roll)`;
+        return;
+      }
+      if (!r.ready || !r.needed) {
+        el.querySelector(".status").textContent = r.needed
+          ? "Enter the count"
+          : "No threshold yet";
+        el.querySelector(".sub").textContent = r.needed
+          ? `Need ${r.needed} in favor (${r.ruleLabel})`
+          : "Complete roll call or enter placard totals";
+        return;
+      }
+      if (r.passed) {
+        el.classList.add("passed");
+        el.querySelector(".status").textContent = "Passed";
+        el.querySelector(".sub").textContent =
+          `${r.yes} in favor of ${r.needed} needed · ${r.no} against`;
+      } else if (r.failed) {
+        el.classList.add("failed");
+        el.querySelector(".status").textContent = "Failed";
+        el.querySelector(".sub").textContent =
+          `${r.yes} in favor · need ${r.needed} · short by ${r.needed - r.yes}`;
+      }
+    }
+
+    function bindVoting() {
+      app.querySelectorAll("[data-vote-kind]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const next = btn.getAttribute("data-vote-kind");
+          if (next === (committee.vote?.kind || "placards")) return;
+          persist((d) => S.setVoteKind(d, next));
+          render();
+        });
+      });
+    }
+
+    function bindPlacards() {
+      const yesEl = document.getElementById("placard-yes");
+      const noEl = document.getElementById("placard-no");
+
+      const refreshMeta = () => {
+        const metaNeed = app.querySelector(".vote-meta");
+        if (!metaNeed) return;
+        const r = S.evaluatePlacards(committee);
+        const bodyNote =
+          r.bodySource === "roll"
+            ? `Voting body <strong>${r.votingBody}</strong> from roll call`
+            : `No roll-call body yet — threshold uses votes cast`;
+        metaNeed.innerHTML = `
+          <span>${bodyNote}</span>
+          <span>Need <strong>${r.needed || "—"}</strong> in favor · ${escapeHtml(r.ruleLabel)}</span>`;
+      };
+
+      const persistFromInputs = (normalizeDisplay) => {
+        persist((d) =>
+          S.setPlacardCounts(d, {
+            yes: yesEl?.value === "" ? 0 : yesEl?.value,
+            no: noEl?.value === "" ? 0 : noEl?.value,
+          })
+        );
+        if (normalizeDisplay) {
+          if (yesEl) yesEl.value = String(committee.vote.placards.yes);
+          if (noEl) noEl.value = String(committee.vote.placards.no);
+        }
+        paintPlacardVerdict();
+        refreshMeta();
+      };
+
+      ["input"].forEach((evt) => {
+        yesEl?.addEventListener(evt, () => persistFromInputs(false));
+        noEl?.addEventListener(evt, () => persistFromInputs(false));
+      });
+      ["change", "blur"].forEach((evt) => {
+        yesEl?.addEventListener(evt, () => persistFromInputs(true));
+        noEl?.addEventListener(evt, () => persistFromInputs(true));
+      });
+
+      app.querySelectorAll("[data-majority]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+        });
+      });
+
+      document.getElementById("btn-reset-placards")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        persist((d) => S.resetPlacards(d));
+        if (yesEl) yesEl.value = "0";
+        if (noEl) noEl.value = "0";
+        paintPlacardVerdict();
+        refreshMeta();
+      });
+    }
+
+    function ballotLabel(pos) {
+      if (pos === "yes") return "In favor";
+      if (pos === "no") return "Against";
+      if (pos === "abstain") return "Abstain";
+      if (pos === "veto") return "Veto";
+      return pos;
+    }
+
+    function resolutionTrackHtml(result) {
+      const yesW = Math.min(100, Math.max(0, result.yesPct || 0));
+      const noW = Math.min(100, Math.max(0, result.noPct || 0));
+      // Threshold mark sits on the left half: needed/total of that half
+      const threshPct =
+        result.total && result.needed
+          ? Math.min(100, (result.needed / result.total) * 100)
+          : 0;
+      return `
+        <div class="reso-track" id="reso-track">
+          <div class="reso-track-labels">
+            <span class="yes">In favor</span>
+            <span>Center</span>
+            <span class="no">Against</span>
+          </div>
+          <div class="reso-track-bar" aria-hidden="true">
+            <div class="reso-half">
+              <div class="reso-fill yes" id="reso-fill-yes" style="width:${yesW}%"></div>
+              ${threshPct ? `<div class="reso-threshold" style="left:${threshPct}%" title="Need ${result.needed}"></div>` : ""}
+            </div>
+            <div class="reso-center"></div>
+            <div class="reso-half">
+              <div class="reso-fill no" id="reso-fill-no" style="width:${noW}%"></div>
+            </div>
+          </div>
+          <div class="reso-track-counts">
+            <span id="reso-count-yes">${result.yes}</span>
+            <span class="mid" id="reso-count-mid">${result.abstain ? result.abstain + " abstain" : "·"}${
+              result.veto ? " · " + result.veto + " veto" : ""
+            }</span>
+            <span id="reso-count-no">${result.againstBar}</span>
+          </div>
+        </div>`;
+    }
+
+    function resolutionPanelHtml() {
+      const res = committee.vote.resolution || {};
+      const result = S.evaluateResolution(committee);
+      const eligible = S.resolutionEligible(committee);
+      const byCode = Object.fromEntries(eligible.map((d) => [d.code, d]));
+      const status = res.status || "idle";
+      const current = result.currentCode ? byCode[result.currentCode] || { code: result.currentCode, name: result.currentCode } : null;
+      const showVeto = !!(current && isP5(committee, current.code));
+      const ruleHint = result.option?.hint || result.ruleLabel;
+
+      const majorityBlock = `<p class="muted" style="margin-top:-0.35rem;margin-bottom:0.85rem">${escapeHtml(ruleHint)}</p>`;
+
+      let stage = "";
+      if (!eligible.length) {
+        stage = `<p class="muted">Add delegations on roll call before opening a resolution vote.</p>`;
+      } else if (status === "idle") {
+        stage = `
+          <div class="vote-actions">
+            <button type="button" class="btn btn-primary" id="btn-start-reso">Start roll-call vote</button>
+          </div>
+          <p class="muted" style="margin-top:0.75rem;margin-bottom:0">${eligible.length} present / voting will be called A–Z.</p>`;
+      } else if (status === "running" && current) {
+        const vetoCommittee = hasVetoPower(committee);
+        stage = `
+          <div class="reso-current">
+            ${F.flagImg(current.code, { className: "flag", width: 160, alt: "", label: current.name })}
+            <div class="identity">
+              <div class="who">${escapeHtml(current.name)}</div>
+              <div class="progress">${res.index + 1} of ${res.order.length}</div>
+              ${
+                vetoCommittee
+                  ? `<div class="p5-badge ${showVeto ? "" : "is-hidden"}">P5 · veto available</div>`
+                  : ""
+              }
+            </div>
+          </div>
+          <div class="reso-actions ${vetoCommittee ? "" : "no-veto-col"}">
+            <button type="button" class="yes" data-ballot="yes">In favor</button>
+            <button type="button" class="no" data-ballot="no">Against</button>
+            <button type="button" class="abstain" data-ballot="abstain">Abstain</button>
+            ${
+              vetoCommittee
+                ? `<button type="button" class="veto ${showVeto ? "" : "is-hidden"}" data-ballot="veto" ${showVeto ? "" : "tabindex=\"-1\" aria-hidden=\"true\""}>Veto</button>`
+                : ""
+            }
+          </div>
+          <div class="vote-actions">
+            <button type="button" class="btn btn-ghost" id="btn-undo-reso" ${res.index === 0 ? "disabled" : ""}>Back</button>
+            <button type="button" class="btn btn-ghost" id="btn-reset-reso">Reset vote</button>
+          </div>`;
+      } else {
+        const cls = result.vetoed || result.failed ? "failed" : result.passed ? "passed" : "";
+        const vetoName = result.vetoBy
+          ? (byCode[result.vetoBy]?.name || result.vetoBy)
+          : null;
+        stage = `
+          <div class="verdict ${cls}" aria-live="polite">
+            <div class="status">${escapeHtml(result.verdictLabel)}</div>
+            <div class="sub">${
+              result.vetoed
+                ? `${vetoName ? escapeHtml(vetoName) + " cast a veto · " : ""}draft does not pass · ${result.yes} in favor · ${result.no} against · ${result.abstain} abstain`
+                : `${result.yes} in favor · ${result.no} against · ${result.abstain} abstain${
+                    result.veto ? " · " + result.veto + " veto" : ""
+                  } · need ${result.needed}`
+            }</div>
+          </div>
+          <div class="vote-actions">
+            <button type="button" class="btn btn-ghost" id="btn-undo-reso">Back one</button>
+            <button type="button" class="btn btn-primary" id="btn-reset-reso">New vote</button>
+          </div>`;
+      }
+
+      const chips = res.order
+        .filter((code) => res.ballots[code])
+        .map((code) => {
+          const d = byCode[code] || { code, name: code };
+          const pos = res.ballots[code];
+          return `<span class="chip ${pos}">${escapeHtml(d.name)} · ${ballotLabel(pos)}</span>`;
+        })
+        .join("");
+
+      return `
+        <div class="panel anim-scale anim-d2" id="resolution-panel">
+          <h3>Resolution roll call</h3>
+          <div class="reso-title-row">
+            <input type="text" id="reso-title" maxlength="120" placeholder="Draft title (optional)" value="${escapeHtml(res.title || "")}" ${status === "running" ? "readonly" : ""} />
+          </div>
+          <div class="vote-meta">
+            <span>Need <strong>${result.needed || "—"}</strong> in favor · ${escapeHtml(result.ruleLabel)}</span>
+            <span>${eligible.length} on the roll</span>
+          </div>
+          ${majorityBlock}
+          ${resolutionTrackHtml(result)}
+          ${stage}
+          <div class="reso-ballots">${chips || ""}</div>
+        </div>`;
+    }
+
+    function refreshResolutionPanel() {
+      const panel = document.getElementById("resolution-panel");
+      if (!panel) {
+        render();
+        return;
+      }
+      const scrollY = window.scrollY;
+      const wrap = document.createElement("div");
+      wrap.innerHTML = resolutionPanelHtml();
+      const next = wrap.firstElementChild;
+      next.classList.remove("anim-scale", "anim-d2");
+      panel.replaceWith(next);
+
+      const res = committee.vote.resolution || {};
+      const speaking =
+        res.status === "running" && res.order[res.index] ? res.order[res.index] : false;
+      paintFloor(
+        "Voting procedure",
+        committee.floor.motion || S.voteLabel("resolution"),
+        committee.floor.details || "Draft resolution / amendment on the floor",
+        speaking
+      );
+      bindResolution();
+      window.scrollTo(0, scrollY);
+    }
+
+    function bindResolution() {
+      const panel = document.getElementById("resolution-panel");
+      if (!panel || panel.dataset.bound === "1") return;
+      panel.dataset.bound = "1";
+
+      panel.addEventListener("change", (e) => {
+        if (e.target?.id === "reso-title") {
+          persist((d) => S.setResolutionTitle(d, e.target.value));
+        }
+      });
+
+      panel.addEventListener("click", (e) => {
+        if (e.target.closest("[data-reso-majority]")) {
+          e.preventDefault();
+          return;
+        }
+
+        if (e.target.closest("#btn-start-reso")) {
+          e.preventDefault();
+          const title = document.getElementById("reso-title")?.value || "";
+          persist((d) => S.startResolutionVote(d, title));
+          refreshResolutionPanel();
+          return;
+        }
+
+        if (e.target.closest("#btn-reset-reso")) {
+          e.preventDefault();
+          persist((d) => S.resetResolutionVote(d));
+          refreshResolutionPanel();
+          return;
+        }
+
+        if (e.target.closest("#btn-undo-reso")) {
+          e.preventDefault();
+          persist((d) => S.undoResolutionBallot(d));
+          refreshResolutionPanel();
+          return;
+        }
+
+        const ballotBtn = e.target.closest("[data-ballot]");
+        if (ballotBtn) {
+          e.preventDefault();
+          e.stopPropagation();
+          if (ballotBtn.classList.contains("is-hidden") || ballotBtn.getAttribute("aria-hidden") === "true") {
+            return;
+          }
+          persist((d) => S.castResolutionBallot(d, ballotBtn.getAttribute("data-ballot")));
+          refreshResolutionPanel();
+        }
+      });
+    }
+
+    let audioCtx = null;
+    function getAudio() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return null;
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playBeep(freq, durationMs, type) {
+      const ctx = getAudio();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || "sine";
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.22, ctx.currentTime + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + durationMs / 1000);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + durationMs / 1000 + 0.02);
+    }
+
+    function playWarningSound(kind) {
+      if (kind === "half") {
+        playBeep(660, 180, "triangle");
+        setTimeout(() => playBeep(880, 220, "triangle"), 220);
+      } else if (kind === "ten") {
+        playBeep(520, 140, "square");
+        setTimeout(() => playBeep(520, 140, "square"), 180);
+        setTimeout(() => playBeep(390, 280, "square"), 360);
+      }
+    }
+
+    function showCaucusAlert(kind) {
+      const el = document.getElementById("caucus-alert");
+      if (!el) return;
+      el.className = "caucus-alert show " + kind;
+      el.textContent =
+        kind === "half" ? "Halfway — half the time remaining" : "10 seconds left";
+      clearTimeout(showCaucusAlert._hide);
+      showCaucusAlert._hide = setTimeout(() => {
+        if (kind === "ten") return; // keep 10s warning visible
+        hideCaucusAlert();
+      }, kind === "half" ? 5000 : 12000);
+    }
+
+    function hideCaucusAlert() {
+      const el = document.getElementById("caucus-alert");
+      if (!el) return;
+      el.className = "caucus-alert";
+      el.textContent = "";
+    }
+
+    function paintCaucusWarnClasses() {
+      const card = app.querySelector('[data-timer="caucus"]');
+      if (!card || !committee.timers.caucus) return;
+      const t = committee.timers.caucus;
+      const alerts = committee.caucus?.alerts || {};
+      card.classList.toggle("warn-half", !!alerts.half && t.remainingMs > 10000);
+      card.classList.toggle("warn-ten", !!alerts.ten || t.remainingMs <= 10000);
+    }
+
+    function processCaucusAlerts() {
+      const t = committee.timers.caucus;
+      if (!t) return;
+      if (!t.running && t.remainingMs > 0) return;
+      const fired = S.checkCaucusAlerts(committee);
+      if (fired.length) saveCommittee(committee);
+      fired.forEach((kind) => {
+        playWarningSound(kind);
+        if ((committee.session.view || "hub") === "caucus") showCaucusAlert(kind);
+      });
+      if ((committee.session.view || "hub") === "caucus") paintCaucusWarnClasses();
+      syncCaucusPipClock();
+    }
+
+    function floorBannerHtml(title, motion, details, speakingCode) {
+      const hasSpeaker = !!(speakingCode && speakingCode !== false);
+      const leftVisual = hasSpeaker
+        ? F.flagImg(speakingCode, {
+            className: "floor-flag",
+            width: 160,
+            alt: "",
+            label: motion,
+          })
+        : committeeLogoImg("floor-committee-logo floor-committee-logo--hero");
+      const rightLogo = hasSpeaker ? committeeLogoImg("floor-committee-logo") : "";
+      const inlineFlag = hasSpeaker
+        ? F.flagImg(speakingCode, {
+            className: "floor-inline-flag",
+            width: 80,
+            alt: "",
+            label: motion,
+          })
+        : "";
+      return `
+        <section class="floor" id="floor-banner">
+          ${leftVisual}
+          <div>
+            <div class="label" id="floor-label">${escapeHtml(title)}</div>
+            <div class="name-row">
+              ${inlineFlag}
+              <h2 id="floor-motion">${escapeHtml(motion)}</h2>
+            </div>
+            <div class="details" id="floor-details">${escapeHtml(details)}</div>
+          </div>
+          ${rightLogo}
+        </section>`;
+    }
+
+    function paintFloor(title, motion, details, speakingCode) {
+      const banner = document.getElementById("floor-banner");
+      if (!banner) return;
+      const hasSpeaker = !!(speakingCode && speakingCode !== false);
+      const label = document.getElementById("floor-label");
+      const detailsEl = document.getElementById("floor-details");
+      if (label) label.textContent = title;
+      if (detailsEl) detailsEl.textContent = details;
+
+      const row = banner.querySelector(".name-row");
+      if (row) {
+        const inlineFlag = hasSpeaker
+          ? F.flagImg(speakingCode, {
+              className: "floor-inline-flag",
+              width: 80,
+              alt: "",
+              label: motion,
+            })
+          : "";
+        row.innerHTML = `${inlineFlag}<h2 id="floor-motion">${escapeHtml(motion)}</h2>`;
+      }
+
+      // Rebuild left/right logo slots without wiping the text column
+      banner.querySelectorAll(".floor-flag, .floor-committee-logo").forEach((el) => el.remove());
+      const textCol = banner.querySelector("div");
+      const leftVisual = hasSpeaker
+        ? F.flagImg(speakingCode, {
+            className: "floor-flag",
+            width: 160,
+            alt: "",
+            label: motion,
+          })
+        : committeeLogoImg("floor-committee-logo floor-committee-logo--hero");
+      if (textCol) textCol.insertAdjacentHTML("beforebegin", leftVisual);
+      else banner.insertAdjacentHTML("afterbegin", leftVisual);
+      if (hasSpeaker) banner.insertAdjacentHTML("beforeend", committeeLogoImg("floor-committee-logo"));
+    }
+
+    function pickButtonsHtml(countries, queued) {
+      const available = countries.filter((d) => !queued.some((x) => x.code === d.code));
+      if (!countries.length) {
+        return `<p class="muted">No countries in this session yet — finish country setup on Roll call.</p>`;
+      }
+      if (!available.length) {
+        return `<p class="muted">All session countries are already on the list.</p>`;
+      }
+      return available
+        .map(
+          (d) => `
+        <button type="button" data-add-country data-code="${escapeHtml(d.code)}">
+          ${F.flagImg(d.code, { className: "flag", width: 40, alt: "", label: d.name })}
+          <span>${escapeHtml(d.name)}</span>
+        </button>`
+        )
+        .join("");
+    }
+
+    function speakListHtml(items) {
+      const sorted = [...items].sort((a, b) => a.name.localeCompare(b.name));
+      if (!sorted.length) return `<p class="muted">Empty — tap countries above to add.</p>`;
+      return sorted
+        .map(
+          (d, i) => `
+        <div class="speak-item">
+          <div class="who">
+            ${F.flagImg(d.code, { className: "flag", width: 40, alt: "", label: d.name })}
+            <span>${i + 1}. ${escapeHtml(d.name)}</span>
+          </div>
+          <span class="ops">
+            <button type="button" data-remove data-code="${escapeHtml(d.code)}" aria-label="Remove">✕</button>
+          </span>
+        </div>`
+        )
+        .join("");
+    }
+
+    function paintSpeakersPanel() {
+      const countries = sessionCountries();
+      const queued = committee.speakers.primary || [];
+      const pick = document.getElementById("country-pick");
+      const list = document.getElementById("speak-list");
+      const pickScroll = pick ? pick.scrollTop : 0;
+      if (pick) {
+        pick.innerHTML = pickButtonsHtml(countries, queued);
+        pick.scrollTop = pickScroll;
+      }
+      if (list) list.innerHTML = speakListHtml(queued);
+    }
+
+    function renderSpeakersList() {
+      const current = committee.speakers.single;
+      app.innerHTML = `
+        ${floorBannerHtml(
+          "Speakers list",
+          current?.name || "Speakers list",
+          current ? "On the floor" : "Tap countries to add · kept A–Z.",
+          current?.code
+        )}
+        <div class="panel anim-scale anim-d1">
+          <h3>Speaker timer</h3>
+          ${timerBlock("speaker", "Current speaker")}
+          <button type="button" class="btn btn-primary" id="btn-yield">Yield to next</button>
+        </div>
+        <div class="panel anim-scale anim-d2" id="speakers-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.55rem">
+            <h3 style="margin:0">Speakers list</h3>
+            <button type="button" class="btn btn-danger" id="btn-clear-speakers">Clear</button>
+          </div>
+          <p class="muted" style="margin-bottom:0.45rem">Tap a country to add · kept A–Z</p>
+          <div class="country-pick" id="country-pick"></div>
+          <div class="speak-list" id="speak-list"></div>
+        </div>
+      `;
+      paintSpeakersPanel();
+      bindTimers();
+      bindSpeakersPanel();
+    }
+
+    function bindSpeakersPanel() {
+      const panel = document.getElementById("speakers-panel");
+      if (!panel || panel.dataset.bound === "1") return;
+      panel.dataset.bound = "1";
+
+      panel.addEventListener("click", (e) => {
+        const addBtn = e.target.closest("[data-add-country]");
+        if (addBtn) {
+          e.preventDefault();
+          const code = addBtn.getAttribute("data-code");
+          const del = sessionCountries().find((d) => d.code === code);
+          if (!del) return;
+          persist((d) => S.addSpeaker(d, "primary", del));
+          paintSpeakersPanel();
+          return;
+        }
+        const removeBtn = e.target.closest("[data-remove]");
+        if (removeBtn) {
+          e.preventDefault();
+          persist((d) => S.removeSpeaker(d, "primary", removeBtn.getAttribute("data-code")));
+          paintSpeakersPanel();
+        }
+      });
+
+      document.getElementById("btn-clear-speakers")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        persist((d) => S.clearSpeakers(d));
+        paintSpeakersPanel();
+      });
+
+      document.getElementById("btn-yield")?.addEventListener("click", (e) => {
+        e.preventDefault();
+        persist((d) => {
+          S.nextSpeaker(d);
+        });
+        const current = committee.speakers.single;
+        paintFloor(
+          "Speakers list",
+          current?.name || "Speakers list",
+          current ? "On the floor" : "Tap countries to add · kept A–Z.",
+          current?.code
+        );
+        paintSpeakersPanel();
+        paintClocks();
+        paintTimerStates();
+        ensureTick();
+      });
+    }
+
+    function renderSingleSpeaker() {
+      const countries = sessionCountries();
+      const single = committee.speakers.single;
+      app.innerHTML = `
+        ${floorBannerHtml(
+          "Single speaker",
+          single?.name || "Choose a speaker",
+          single ? "On the floor" : "Select a country from this session.",
+          single?.code
+        )}
+        <div class="panel anim-scale anim-d1">
+          <h3>Speaker timer</h3>
+          ${timerBlock("speaker", "Single speaker")}
+        </div>
+        <div class="panel anim-scale anim-d2" id="single-panel">
+          <h3>Session countries</h3>
+          <div class="single-pick" id="single-pick">
+            ${
+              countries.length
+                ? countries
+                    .map(
+                      (d) => `
+                  <button type="button" class="${single?.code === d.code ? "active" : ""}" data-single="${escapeHtml(d.code)}">
+                    ${F.flagImg(d.code, { className: "flag", width: 40, alt: "", label: d.name })}
+                    <span>${escapeHtml(d.name)}</span>
+                  </button>`
+                    )
+                    .join("")
+                : `<p class="muted">No countries in this session yet.</p>`
+            }
+          </div>
+        </div>
+      `;
+      bindTimers();
+      bindSinglePanel();
+    }
+
+    function bindSinglePanel() {
+      const panel = document.getElementById("single-panel");
+      if (!panel || panel.dataset.bound === "1") return;
+      panel.dataset.bound = "1";
+      panel.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-single]");
+        if (!btn) return;
+        e.preventDefault();
+        const code = btn.getAttribute("data-single");
+        const del = sessionCountries().find((d) => d.code === code);
+        persist((d) => {
+          S.setSingleSpeaker(d, del);
+          S.resetTimer(d, "speaker");
+        });
+        panel.querySelectorAll("[data-single]").forEach((b) => {
+          b.classList.toggle("active", b.getAttribute("data-single") === code);
+        });
+        paintFloor("Single speaker", del?.name || "Choose a speaker", del ? "On the floor" : "Select a country from this session.", del?.code);
+        paintClocks();
+        paintTimerStates();
+      });
+    }
+
+    function bindTimers() {
+      app.querySelectorAll("[data-setdur]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const key = btn.getAttribute("data-setdur");
+          const input = app.querySelector(`[data-dur="${key}"]`);
+          const sec = S.parseDurationToSeconds(input?.value);
+          persist((d) => S.setTimerDuration(d, key, sec));
+          if (input) input.value = S.formatDurationInput(sec * 1000);
+          if (key === "caucus") {
+            const mins = document.getElementById("caucus-mins");
+            if (mins) mins.value = S.formatDurationInput(sec * 1000);
+            hideCaucusAlert();
+          }
+          paintClocks();
+          paintTimerStates();
+          paintCaucusWarnClasses();
+        });
+      });
+
+      app.querySelectorAll("[data-dur]").forEach((input) => {
+        input.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter") return;
+          e.preventDefault();
+          const key = input.getAttribute("data-dur");
+          app.querySelector(`[data-setdur="${key}"]`)?.click();
+        });
+      });
+      app.querySelectorAll("[data-start]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          getAudio(); // unlock audio on user gesture
+          persist((d) => S.startTimer(d, btn.getAttribute("data-start")));
+          paintClocks();
+          paintTimerStates();
+          ensureTick();
+        });
+      });
+      app.querySelectorAll("[data-pause]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          persist((d) => S.pauseTimer(d, btn.getAttribute("data-pause")));
+          paintClocks();
+          paintTimerStates();
+        });
+      });
+      app.querySelectorAll("[data-reset]").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          const key = btn.getAttribute("data-reset");
+          persist((d) => S.resetTimer(d, key));
+          if (key === "caucus") hideCaucusAlert();
+          paintClocks();
+          paintTimerStates();
+          paintCaucusWarnClasses();
+        });
+      });
+    }
+
+    function paintClocks() {
+      S.syncAllTimers(committee);
+      app.querySelectorAll("[data-clock]").forEach((el) => {
+        const key = el.getAttribute("data-clock");
+        el.textContent = S.formatMs(committee.timers[key].remainingMs);
+      });
+      syncCaucusPipClock();
+    }
+
+    function paintTimerStates() {
+      app.querySelectorAll("[data-timer]").forEach((card) => {
+        const key = card.getAttribute("data-timer");
+        const t = committee.timers[key];
+        card.classList.toggle("running", !!t.running);
+        card.classList.toggle("zero", t.remainingMs <= 0);
+        const startBtn = card.querySelector(`[data-start="${key}"]`);
+        if (startBtn) startBtn.textContent = t.running ? "Running…" : "Start";
+      });
+      syncCaucusPipClock();
+    }
+
+    function ensureTick() {
+      const anyRunning = Object.values(committee.timers || {}).some((t) => t.running);
+      if (anyRunning && !tick) {
+        tick = setInterval(() => {
+          const before = JSON.stringify(committee.timers);
+          S.syncAllTimers(committee);
+          paintClocks();
+          paintTimerStates();
+          processCaucusAlerts();
+          if (before !== JSON.stringify(committee.timers)) saveCommittee(committee);
+          if (!Object.values(committee.timers).some((t) => t.running)) {
+            clearInterval(tick);
+            tick = null;
+            paintCaucusPip();
+          }
+        }, 250);
+      }
+      if (!anyRunning && tick) {
+        clearInterval(tick);
+        tick = null;
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>

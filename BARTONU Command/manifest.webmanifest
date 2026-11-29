@@ -1,0 +1,18 @@
+{
+  "name": "BARTONU Command",
+  "short_name": "BARTONU",
+  "description": "Chair tools for Clara Barton School Model UN — timers, debate floor, voting, and papers.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#F7F4EF",
+  "theme_color": "#002D72",
+  "lang": "en",
+  "icons": [
+    {
+      "src": "assets/clara-barton-logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Committee · BARTONU Command</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: "Outfit", sans-serif;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 1.5rem 0 3rem;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .brand-mini img { width: 42px; height: auto; }
+
+    .brand-mini strong {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      color: var(--blue);
+    }
+
+    .brand-mini .u { color: var(--orange); }
+
+    .back {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.92rem;
+    }
+
+    .back:hover { text-decoration: underline; }
+
+    h1 {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 4vw, 2.4rem);
+      letter-spacing: -0.03em;
+      color: var(--blue);
+      margin-bottom: 0.35rem;
+    }
+
+    .lede {
+      color: var(--muted);
+      max-width: 46ch;
+      margin-bottom: 1.75rem;
+      line-height: 1.45;
+    }
+
+    form {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1.35rem 1.4rem 1.5rem;
+      backdrop-filter: blur(10px);
+    }
+
+    .panel h2 {
+      font-family: "Syne", sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 0.35rem;
+    }
+
+    .panel .hint {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      line-height: 1.4;
+    }
+
+    .cats {
+      display: grid;
+      gap: 1.75rem;
+    }
+
+    .cat-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.75rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .choice {
+      position: relative;
+    }
+
+    .choice input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .choice label {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.85rem;
+      min-height: 240px;
+      height: 100%;
+      padding: 1.25rem 1rem 1.15rem;
+      border-radius: 18px;
+      border: 1.5px solid var(--line);
+      background: var(--card);
+      cursor: pointer;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+    }
+
+    .choice .logo {
+      width: 108px;
+      height: 108px;
+      object-fit: contain;
+      object-position: center;
+      border-radius: 16px;
+      background: #f4f7fb;
+      padding: 12px;
+      flex-shrink: 0;
+    }
+
+    .choice .copy {
+      min-width: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .choice label:hover {
+      border-color: rgba(0, 45, 114, 0.3);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 45, 114, 0.08);
+    }
+
+    .choice input:focus-visible + label {
+      outline: 2px solid var(--orange);
+      outline-offset: 2px;
+    }
+
+    .choice input:checked + label {
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.18), 0 12px 28px rgba(245, 130, 32, 0.1);
+    }
+
+    .choice .code {
+      font-family: "Syne", sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--blue);
+      line-height: 1.2;
+    }
+
+    .choice .name {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.35;
+      max-width: 22ch;
+    }
+
+    .choice .tag {
+      display: inline-block;
+      margin-top: 0.35rem;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--orange);
+    }
+
+    @media (max-width: 560px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 0.75rem;
+      }
+
+      .choice label {
+        min-height: 200px;
+        padding: 1rem 0.75rem;
+      }
+
+      .choice .logo {
+        width: 84px;
+        height: 84px;
+      }
+    }
+
+    .fields {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    label.field {
+      display: grid;
+      gap: 0.35rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--blue);
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.8rem 0.9rem;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      font: inherit;
+      color: var(--ink);
+      background: #fff;
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.15);
+    }
+
+    label.field select {
+      width: 100%;
+      appearance: none;
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.8rem 0.9rem;
+      font: inherit;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    label.field select:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(245, 130, 32, 0.15);
+    }
+
+    .custom-only {
+      margin-top: 0.85rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--line);
+    }
+
+    /* .fields { display: grid } beats the bare [hidden] attribute */
+    .custom-only[hidden] {
+      display: none !important;
+    }
+
+    .choice .tag.fiction {
+      background: rgba(245, 130, 32, 0.14);
+      color: #b85a08;
+    }
+
+    .rules {
+      display: none;
+      margin-top: 0.85rem;
+      padding: 0.85rem 0.95rem;
+      border-radius: 12px;
+      background: rgba(0, 45, 114, 0.05);
+      border: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .rules.visible {
+      display: block;
+      animation: scale-in 0.45s var(--ease-out) both;
+    }
+
+    .rules strong { color: var(--blue); }
+
+    .rules .p5 {
+      margin-top: 0.55rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .rules .p5 span {
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(245, 130, 32, 0.12);
+      color: var(--blue);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.85rem 1.3rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(245, 130, 32, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hot);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+      box-shadow: none;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid var(--line);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--blue);
+      background: rgba(0, 45, 114, 0.04);
+    }
+
+    .error {
+      display: none;
+      color: #9b1c1c;
+      font-size: 0.9rem;
+    }
+
+    .error.visible { display: block; }
+
+    @media (max-width: 560px) {
+      .actions { justify-content: stretch; }
+      .btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top anim">
+      <a class="brand-mini" href="index.html">
+        <img src="assets/clara-barton-logo.png" alt="" />
+        <strong>Barton<span class="u">U</span> Command</strong>
+      </a>
+      <a class="back" href="index.html">← Home</a>
+    </header>
+
+    <h1 class="anim anim-d1">Create a Committee</h1>
+    <p class="lede anim anim-d2">Pick a body to lock in voting rules. UNSC automatically tracks P5 vetoes on substantive votes.</p>
+
+    <form id="create-form" novalidate>
+      <section class="panel anim-scale anim-d3">
+        <h2>Committee type</h2>
+        <p class="hint">Choose from General Assembly, specialized / regional bodies, or special-mechanics councils.</p>
+        <div class="cats" id="preset-cats"></div>
+        <div class="rules" id="rules-preview" aria-live="polite"></div>
+        <p class="error" id="type-error">Select a committee type to continue.</p>
+      </section>
+
+      <section class="panel anim-scale anim-d4">
+        <h2>Session details</h2>
+        <p class="hint">Optional labels for the dais and projector display.</p>
+        <div class="fields">
+          <label class="field">
+            Display name
+            <input type="text" id="display-name" name="displayName" placeholder="e.g. BartonU DISEC — Morning" maxlength="80" />
+          </label>
+          <label class="field">
+            Topic
+            <input type="text" id="topic" name="topic" placeholder="e.g. Topic A — Outer space security" maxlength="120" />
+          </label>
+        </div>
+        <div class="fields custom-only" id="custom-fields" hidden>
+          <label class="field">
+            Committee code
+            <input type="text" id="custom-code" maxlength="12" placeholder="e.g. HOGWARTS" />
+          </label>
+          <label class="field">
+            Short name
+            <input type="text" id="custom-short" maxlength="40" placeholder="e.g. Wizarding Council" />
+          </label>
+          <label class="field">
+            Full name
+            <input type="text" id="custom-full" maxlength="120" placeholder="e.g. International Confederation of Wizards" />
+          </label>
+          <label class="field">
+            Default majority
+            <select id="custom-majority">
+              <option value="simple">Simple majority</option>
+              <option value="two-thirds">Two-thirds</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <div class="actions anim anim-d5">
+        <a class="btn btn-ghost" href="index.html">Cancel</a>
+        <button class="btn btn-primary" type="submit" id="submit-btn" disabled>Create committee</button>
+      </div>
+    </form>
+  </div>
+
+  <script src="js/un-members.js"></script>
+  <script src="js/rollcall.js"></script>
+  <script src="js/committees.js"></script>
+  <script>
+    const { CATEGORIES, PRESETS, createCommittee, getPreset } = BartonuCommittees;
+    const catsEl = document.getElementById("preset-cats");
+    const rulesEl = document.getElementById("rules-preview");
+    const form = document.getElementById("create-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const typeError = document.getElementById("type-error");
+    const displayNameInput = document.getElementById("display-name");
+    const customFields = document.getElementById("custom-fields");
+
+    function renderPresets() {
+      catsEl.innerHTML = CATEGORIES.map((cat, catIndex) => {
+        const items = PRESETS.filter((p) => p.category === cat.id);
+        const delayClass = `anim anim-d${Math.min(catIndex + 3, 8)}`;
+        return `
+          <div class="${delayClass}">
+            <div class="cat-label">${cat.label}</div>
+            <p class="hint" style="margin-top:-0.35rem;margin-bottom:0.75rem">${cat.blurb}</p>
+            <div class="grid anim-stagger">
+              ${items
+                .map(
+                  (p) => `
+                <div class="choice">
+                  <input type="radio" name="presetId" id="p-${p.id}" value="${p.id}" />
+                  <label for="p-${p.id}">
+                    <img class="logo logo-mark" src="${p.logo}" alt="" loading="lazy" />
+                    <span class="copy">
+                      <span class="code">${p.code}${p.shortName !== p.code ? " · " + p.shortName : ""}</span>
+                      <span class="name">${p.fullName}</span>
+                      ${p.regional ? '<span class="tag">Regional</span>' : ""}
+                      ${p.fictional ? '<span class="tag fiction">Fictional</span>' : ""}
+                      ${p.voting.veto ? '<span class="tag">P5 veto</span>' : ""}
+                    </span>
+                  </label>
+                </div>`
+                )
+                .join("")}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function describeRules(preset) {
+      if (!preset) {
+        rulesEl.classList.remove("visible");
+        rulesEl.innerHTML = "";
+        return;
+      }
+
+      let html = "";
+      if (preset.fictional) {
+        html += `<strong>Personalized committee</strong><br>${preset.notes || "Make up the body and invent every delegation."}`;
+      } else if (preset.voting.veto) {
+        html += `<strong>Special mechanics — ${preset.shortName}</strong><br>${preset.notes || ""}`;
+        html += `<div class="p5">${preset.voting.p5
+          .map((m) => `<span>${m.code}</span>`)
+          .join("")}</div>`;
+      } else if (preset.category === "ga") {
+        html += `<strong>GA procedures</strong><br>Simple majority by default · two-thirds available for substantive / important questions · <strong>no veto</strong>.`;
+      } else {
+        html += `<strong>Standard parliamentary rules</strong><br>Focused thematic body · simple / two-thirds majority as needed · <strong>no veto</strong>.`;
+      }
+
+      rulesEl.innerHTML = html;
+      rulesEl.classList.add("visible");
+    }
+
+    function selectedPresetId() {
+      const checked = form.querySelector('input[name="presetId"]:checked');
+      return checked ? checked.value : null;
+    }
+
+    function syncSelection() {
+      const id = selectedPresetId();
+      const preset = id ? getPreset(id) : null;
+      describeRules(preset);
+      submitBtn.disabled = !preset;
+      typeError.classList.remove("visible");
+      const isCustom = !!(preset && preset.fictional);
+      if (customFields) customFields.hidden = !isCustom;
+
+      if (preset && !displayNameInput.value.trim()) {
+        displayNameInput.placeholder = isCustom
+          ? "e.g. BartonU Fantasy Crisis"
+          : `e.g. BartonU ${preset.shortName}`;
+      }
+    }
+
+    catsEl.addEventListener("change", syncSelection);
+    renderPresets();
+    syncSelection();
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const presetId = selectedPresetId();
+      if (!presetId) {
+        typeError.classList.add("visible");
+        return;
+      }
+
+      const preset = getPreset(presetId);
+      const payload = {
+        presetId,
+        displayName: displayNameInput.value,
+        topic: document.getElementById("topic").value,
+      };
+
+      if (preset?.fictional) {
+        payload.code = document.getElementById("custom-code")?.value;
+        payload.shortName = document.getElementById("custom-short")?.value;
+        payload.fullName = document.getElementById("custom-full")?.value;
+        payload.majority = document.getElementById("custom-majority")?.value;
+        if (!payload.displayName.trim() && !payload.shortName?.trim()) {
+          displayNameInput.focus();
+          typeError.textContent = "Give your custom committee a display name or short name.";
+          typeError.classList.add("visible");
+          return;
+        }
+      }
+
+      const committee = createCommittee(payload);
+      window.location.href = "committee.html?id=" + encodeURIComponent(committee.id);
+    });
+  </script>
+</body>
+</html>

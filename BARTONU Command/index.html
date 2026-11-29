@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BARTONU Command</title>
+  <meta name="application-name" content="BARTONU Command" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="BARTONU" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="theme-color" content="#002D72" />
+  <meta name="description" content="Clara Barton School MUN chair app — timers, debate floor, voting, and papers." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/clara-barton-logo.png" />
+  <link rel="apple-touch-icon" href="assets/clara-barton-logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/theme.css" />
+  <style>
+    :root {
+      --fog: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      font-family: "Outfit", sans-serif;
+      overflow-x: hidden;
+    }
+
+    .stage {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1.25rem 2.5rem;
+      isolation: isolate;
+      gap: 1.5rem;
+    }
+
+    /* Oversized translucent UN mark — clipped bottom-right */
+    .fog-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .un-mark {
+      position: absolute;
+      right: -40%;
+      bottom: -48%;
+      width: min(210vw, 1680px);
+      aspect-ratio: 1;
+      opacity: 0;
+      filter: blur(0.35px);
+      transform: rotate(-12deg);
+      transform-origin: center;
+      animation:
+        fade-in 1.1s var(--ease-out) forwards,
+        fog-breathe 10s ease-in-out 1.1s infinite;
+    }
+
+    .un-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: center;
+      user-select: none;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 640px);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .school-mark {
+      width: clamp(72px, 14vw, 96px);
+      height: auto;
+      opacity: 0;
+      animation: rise-in 0.85s var(--ease-out) forwards 0.08s;
+    }
+
+    .brand-block {
+      opacity: 0;
+      animation: rise-in 0.9s var(--ease-out) forwards 0.2s;
+    }
+
+    .brand {
+      font-family: "Syne", sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.4rem, 8vw, 4.25rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+    }
+
+    .brand .barton {
+      color: var(--blue);
+    }
+
+    .brand .u {
+      color: var(--orange);
+    }
+
+    .brand .command {
+      display: block;
+      margin-top: 0.15em;
+      font-size: 0.42em;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--blue);
+    }
+
+    .tagline {
+      margin-top: 0.85rem;
+      font-size: clamp(0.95rem, 2.4vw, 1.1rem);
+      font-weight: 400;
+      color: var(--muted);
+      max-width: 28ch;
+      margin-inline: auto;
+      line-height: 1.45;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+      opacity: 0;
+      animation: rise-in 0.9s var(--ease-out) forwards 0.36s;
+    }
+
+    .actions .btn {
+      opacity: 0;
+      animation: scale-in 0.65s var(--ease-out) forwards;
+    }
+
+    .actions .btn:nth-child(1) { animation-delay: 0.42s; }
+    .actions .btn:nth-child(2) { animation-delay: 0.5s; }
+
+    .saved {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 560px);
+      opacity: 0;
+      animation: rise-in 0.85s var(--ease-out) forwards 0.55s;
+    }
+
+    .saved h2 {
+      font-family: "Syne", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 0.65rem;
+      text-align: center;
+    }
+
+    .saved-list {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .saved-item {
+      display: grid;
+      grid-template-columns: 44px 1fr auto;
+      gap: 0.75rem;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(0, 45, 114, 0.12);
+      border-radius: 16px;
+      padding: 0.7rem 0.75rem;
+      backdrop-filter: blur(8px);
+    }
+
+    .saved-item img {
+      width: 44px;
+      height: 44px;
+      object-fit: contain;
+      object-position: center;
+      background: #fff;
+      border-radius: 10px;
+      padding: 4px;
+      border: 1px solid rgba(0, 45, 114, 0.08);
+    }
+
+    .saved-item .info {
+      min-width: 0;
+    }
+
+    .saved-item .title {
+      font-weight: 600;
+      color: var(--blue);
+      font-size: 0.95rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved-item .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .saved-actions {
+      display: flex;
+      gap: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .saved-actions a,
+    .saved-actions button {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.45rem 0.7rem;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    .saved-actions a {
+      background: var(--orange);
+      color: #fff;
+    }
+
+    .saved-actions a:hover { background: var(--orange-hot); }
+
+    .saved-actions button {
+      background: transparent;
+      color: #9b1c1c;
+      border: 1px solid rgba(155, 28, 28, 0.22);
+    }
+
+    .saved-actions button:hover {
+      background: rgba(155, 28, 28, 0.06);
+    }
+
+    .saved-empty {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 0.5rem;
+    }
+
+    .btn {
+      appearance: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.9rem 1.35rem;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 2px solid var(--orange);
+      outline-offset: 3px;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      box-shadow: 0 10px 28px rgba(245, 130, 32, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hot);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--blue);
+      border: 1.5px solid rgba(0, 45, 114, 0.28);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--blue);
+      background: rgba(0, 45, 114, 0.04);
+      transform: translateY(-2px);
+    }
+
+    @keyframes fog-breathe {
+      0%, 100% {
+        opacity: 0.15;
+        transform: rotate(-12deg) scale(1);
+      }
+      50% {
+        opacity: 0.2;
+        transform: rotate(-12deg) scale(1.03);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .actions {
+        flex-direction: column;
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .school-mark,
+      .brand-block,
+      .actions,
+      .actions .btn,
+      .saved,
+      .un-mark {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+
+      .un-mark {
+        opacity: 0.17 !important;
+        transform: rotate(-12deg);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .un-mark {
+        right: -55%;
+        bottom: -42%;
+        width: min(240vw, 1200px);
+        opacity: 0.14;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    Product pillars (to build next):
+    1. Visual & state tracking — live timers, speakers lists, floor state display
+    2. Roll call & voting — vote calculator, roll-call vote runner
+    3. Document tracking — resolution/paper registry, sponsors & signatories
+  -->
+  <main class="stage">
+    <div class="fog-layer" aria-hidden="true">
+      <div class="un-mark">
+        <img src="assets/un-logo.png" alt="" />
+      </div>
+    </div>
+
+    <div class="content">
+      <img
+        class="school-mark"
+        src="assets/clara-barton-logo.png"
+        alt="Clara Barton School"
+        width="96"
+        height="96"
+      />
+
+      <div class="brand-block">
+        <h1 class="brand">
+          <span class="barton">Barton</span><span class="u">U</span>
+          <span class="command">Command</span>
+        </h1>
+        <p class="tagline">Your MUN chair app — timers, debate floor, voting, and papers.</p>
+      </div>
+
+      <nav class="actions" aria-label="Main actions">
+        <a class="btn btn-primary" href="create-committee.html">Create a Committee</a>
+        <a class="btn btn-secondary" href="committee.html">Open last session</a>
+      </nav>
+    </div>
+
+    <section class="saved" aria-label="Saved committees">
+      <h2>Your committees</h2>
+      <div class="saved-list" id="saved-list"></div>
+    </section>
+  </main>
+
+  <script src="js/un-members.js"></script>
+  <script src="js/rollcall.js"></script>
+  <script src="js/session.js"></script>
+  <script src="js/committees.js"></script>
+  <script>
+    const { loadLibrary, deleteCommittee, setActive } = BartonuCommittees;
+    const listEl = document.getElementById("saved-list");
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderSaved() {
+      const library = loadLibrary();
+      if (!library.length) {
+        listEl.innerHTML = `<p class="saved-empty">No saved committees yet — create one to get started.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = library
+        .map((c) => {
+          const sub = [c.code, c.shortName, c.topic].filter(Boolean).join(" · ");
+          return `
+            <article class="saved-item" data-id="${escapeHtml(c.id)}">
+              <img class="logo-mark" src="${escapeHtml(c.logo || "assets/committees/un.svg")}" alt="" />
+              <div class="info">
+                <div class="title">${escapeHtml(c.displayName)}</div>
+                <div class="sub">${escapeHtml(sub)}</div>
+              </div>
+              <div class="saved-actions">
+                <a href="committee.html?id=${encodeURIComponent(c.id)}">Open</a>
+                ${
+                  c.session?.started
+                    ? `<a href="session.html?id=${encodeURIComponent(c.id)}" style="background:var(--blue)">Session</a>`
+                    : ""
+                }
+                <button type="button" data-delete="${escapeHtml(c.id)}">Delete</button>
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    listEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-delete]");
+      if (!btn) return;
+      const id = btn.getAttribute("data-delete");
+      const item = loadLibrary().find((c) => c.id === id);
+      const label = item?.displayName || "this committee";
+      if (!confirm(`Delete "${label}"? This cannot be undone.`)) return;
+      deleteCommittee(id);
+      renderSaved();
+    });
+
+    renderSaved();
+  </script>
+</body>
+</html>
